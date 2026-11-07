@@ -1108,14 +1108,14 @@ var DICT={"Data folder":"Φάκελος δεδομένων","Change…":"Αλλ�
 "Personal":"Προσωπικά","Freelancer":"Ελεύθερος επαγγελματίας",
 "Newest first":"Πρώτα τα νεότερα","Oldest first":"Πρώτα τα παλαιότερα","Sort order":"Σειρά ταξινόμησης","OK":"Εντάξει","Enter an amount greater than 0.":"Εισαγάγετε ποσό μεγαλύτερο από 0.","Show full lists (no scrolling)":"Εμφάνιση πλήρων λιστών (χωρίς κύλιση)","Savings":"Αποταμιεύσεις","Insights":"Συμβουλές","Copy summary for AI":"Αντιγραφή σύνοψης για AI","Extra money":"Έκτακτα έσοδα","Totals":"Σύνολα","Budget":"Προϋπολογισμός","Add expense":"Προσθήκη εξόδου","Expenses":"Έξοδα","Bills history":"Ιστορικό λογαριασμών","By category":"Ανά κατηγορία","Your data":"Τα δεδομένα σας","Categories & bills":"Κατηγορίες & λογαριασμοί",
 "Monthly income (salary)":"Μηνιαίο εισόδημα (μισθός)",
-"Planned savings per month (salary − default budget)":"Προγραμματισμένες αποταμιεύσεις ανά μήνα (μισθός − προεπιλεγμένος προϋπολογισμός)",
-"Extra money going to savings this year (extra salaries, one-offs)":"Έκτακτα έσοδα προς αποταμίευση φέτος (έξτρα μισθοί, εφάπαξ ποσά)",
+"Planned savings per month":"Προγραμματισμένες αποταμιεύσεις ανά μήνα",
+"Extra money into savings this year":"Έκτακτα έσοδα προς αποταμίευση φέτος",
 "Planned savings per year (including extras)":"Προγραμματισμένες αποταμιεύσεις ανά έτος (με τα έκτακτα)",
 "Real savings so far":"Πραγματικές αποταμιεύσεις μέχρι τώρα",
 "Withdraw from savings":"Ανάληψη από αποταμιεύσεις","Amount":"Ποσό","Reason (e.g. car repair)":"Αιτία (π.χ. επισκευή αυτοκινήτου)","Withdraw":"Ανάληψη","Withdrawal":"Ανάληψη","Cancel":"Άκυρο","Date":"Ημερομηνία",
 "One-off money (a sale, a gift, stocks…)":"Εφάπαξ έσοδα (πώληση, δώρο, μετοχές…)",
 "What was it? (e.g. sold my bike)":"Τι ήταν; (π.χ. πούλησα το ποδήλατό μου)","Where does it go":"Πού πηγαίνει","To savings":"Στις αποταμιεύσεις","To budget":"Στον προϋπολογισμό",
-"“To savings” adds it to your savings. “To budget” adds it to that month’s spending budget.":"Το «Στις αποταμιεύσεις» το προσθέτει στις αποταμιεύσεις σας. Το «Στον προϋπολογισμό» το προσθέτει στον προϋπολογισμό δαπανών του μήνα.",
+"“To savings” adds it to your savings.":"Το «Στις αποταμιεύσεις» το προσθέτει στις αποταμιεύσεις σας.","“To budget” adds it to that month’s spending budget.":"Το «Στον προϋπολογισμό» το προσθέτει στον προϋπολογισμό δαπανών του μήνα.",
 "Add":"Προσθήκη","Save":"Αποθήκευση","Planned this year":"Προγραμματισμένα φέτος","Spent this month":"Έξοδα αυτού του μήνα",
 "Monthly salary":"Μηνιαίος μισθός","Monthly budget":"Μηνιαίος προϋπολογισμός","Salary payments per year":"Μισθοί ανά έτος",
 "Extra salaries — paid into savings in the month they arrive":"Έξτρα μισθοί — πηγαίνουν στις αποταμιεύσεις τον μήνα που εισπράττονται",
@@ -1137,7 +1137,7 @@ var DICT={"Data folder":"Φάκελος δεδομένων","Change…":"Αλλ�
 "Set your monthly budget in Profile to see your budget status.":"Ορίστε τον μηνιαίο προϋπολογισμό σας στο Προφίλ για να δείτε την κατάστασή του.",
 "Set your monthly salary in Profile to see how much you are saving.":"Ορίστε τον μηνιαίο μισθό σας στο Προφίλ για να δείτε πόσα αποταμιεύετε.",
 "Your budgets are higher than your salary plus extra money, so planned savings are negative.":"Οι προϋπολογισμοί σας είναι υψηλότεροι από τον μισθό και τα έκτακτα έσοδα, οπότε οι προγραμματισμένες αποταμιεύσεις είναι αρνητικές.",
-"Real savings = your salary plus any extra money (extra salaries, one-offs), minus what you actually spent, for each completed month. Whatever you don’t spend of your budget counts as saved.":"Πραγματικές αποταμιεύσεις = ο μισθός σας συν τυχόν έκτακτα έσοδα (έξτρα μισθοί, εφάπαξ ποσά), μείον όσα ξοδέψατε πραγματικά, για κάθε ολοκληρωμένο μήνα. Ό,τι δεν ξοδεύετε από τον προϋπολογισμό σας θεωρείται αποταμιευμένο.",
+"Real savings are worked out for each completed month:":"Οι πραγματικές αποταμιεύσεις υπολογίζονται για κάθε ολοκληρωμένο μήνα:","Your salary + extra money − what you actually spent":"Ο μισθός σας + έκτακτα έσοδα − όσα ξοδέψατε πραγματικά","Planned savings per month = salary − default budget":"Προγραμματισμένες αποταμιεύσεις ανά μήνα = μισθός − προεπιλεγμένος προϋπολογισμός","Extra money into savings this year = extra salaries, one-offs":"Έκτακτα έσοδα προς αποταμίευση φέτος = έξτρα μισθοί, εφάπαξ ποσά","Whatever you don’t spend of your budget counts as saved.":"Ό,τι δεν ξοδεύετε από τον προϋπολογισμό σας θεωρείται αποταμιευμένο.",
 "Real savings start counting once the first month is completed.":"Οι πραγματικές αποταμιεύσεις μετρούν μόλις ολοκληρωθεί ο πρώτος μήνας.",
 "Empty = your default monthly budget. Extra money added to a month’s budget is already included in the figure shown. Type a number to change only that month; clear the box to go back to the default.":"Κενό = ο προεπιλεγμένος μηνιαίος προϋπολογισμός σας. Τα έκτακτα έσοδα που προστίθενται στον προϋπολογισμό ενός μήνα περιλαμβάνονται ήδη στο ποσό που εμφανίζεται. Πληκτρολογήστε έναν αριθμό για να αλλάξετε μόνο αυτόν τον μήνα· διαγράψτε το πεδίο για να επιστρέψετε στην προεπιλογή.",
 "14 salaries = Christmas full, Easter and Summer half each.":"14 μισθοί = Χριστούγεννα ολόκληρος, Πάσχα και Καλοκαίρι μισός ο καθένας.",
@@ -1175,12 +1175,12 @@ var DICT={"Data folder":"Φάκελος δεδομένων","Change…":"Αλλ�
 "Effective tax rate":"Πραγματικός φορολογικός συντελεστής","Tax prepayment next year (55%)":"Προκαταβολή φόρου επόμενου έτους (55%)","none in the first year":"καμία το πρώτο έτος",
 "Suggested set-aside (tax + fee) of profit":"Προτεινόμενη παρακράτηση (φόρος + τέλος) από το κέρδος","Use as my tax set-aside %":"Χρήση ως το ποσοστό παρακράτησης φόρου",
 "Estimate only, not tax advice. It uses the scale for the year selected above (2026 scale from tax year 2026, otherwise the 2025 scale), no tax credit for freelancers, and ΕΦΚΑ deducted from taxable income. It does not include child reductions, minimum presumed income, VAT or other fees. The τέλος επιτηδεύματος is reported as abolished for freelancers from 2025, 400-500 € for μπλοκάκι and 800-1,000 € for businesses in 2026 (planned abolition 2027) — check with your accountant or AADE.":"Μόνο εκτίμηση, όχι φορολογική συμβουλή. Χρησιμοποιεί την κλίμακα του έτους που έχει επιλεγεί παραπάνω (κλίμακα 2026 από το φορολογικό έτος 2026, αλλιώς κλίμακα 2025), χωρίς φορολογική έκπτωση για ελεύθερους επαγγελματίες και με αφαίρεση των εισφορών ΕΦΚΑ από το φορολογητέο εισόδημα. Δεν περιλαμβάνει μειώσεις για τέκνα, τεκμαρτό εισόδημα, ΦΠΑ ή άλλα τέλη. Το τέλος επιτηδεύματος αναφέρεται ως καταργημένο για ελεύθερους επαγγελματίες από το 2025, 400-500 € για μπλοκάκι και 800-1.000 € για επιχειρήσεις το 2026 (προγραμματισμένη κατάργηση το 2027) — ελέγξτε με τον λογιστή σας ή την ΑΑΔΕ.",
-"The date decides which month an expense belongs to. Bills (mobile phone, electricity, water, internet, Κοινόχρηστα and any category you mark as a bill) start as one-time payments, so you add one each time you pay and can compare them; choose another How often if a bill is always the same amount. When you add a bill you can choose Set a reminder: how often it repeats and when it is next due. Paying the bill moves the reminder on to its next date. If something repeats but its amount changes (like electricity), tick The amount changes each time: you add each payment when it comes, and the months ahead show an estimate. A one-time expense dated in the future can have a reminder of its own too.":"Η ημερομηνία καθορίζει σε ποιον μήνα ανήκει ένα έξοδο. Οι λογαριασμοί (κινητό, ρεύμα, νερό, διαδίκτυο, Κοινόχρηστα και κάθε κατηγορία που ορίζετε ως λογαριασμό) ξεκινούν ως εφάπαξ πληρωμές, ώστε να προσθέτετε μία κάθε φορά που πληρώνετε και να τις συγκρίνετε· επιλέξτε άλλο «Πόσο συχνά» αν ένας λογαριασμός έχει πάντα το ίδιο ποσό. Όταν προσθέτετε λογαριασμό μπορείτε να επιλέξετε Ορισμός υπενθύμισης: πόσο συχνά επαναλαμβάνεται και πότε λήγει ξανά. Η πληρωμή του λογαριασμού μεταφέρει την υπενθύμιση στην επόμενη ημερομηνία. Αν κάτι επαναλαμβάνεται αλλά το ποσό του αλλάζει (όπως το ρεύμα), επιλέξτε «Το ποσό αλλάζει κάθε φορά»: προσθέτετε κάθε πληρωμή όταν έρθει, και οι επόμενοι μήνες δείχνουν μια εκτίμηση. Ένα εφάπαξ έξοδο με μελλοντική ημερομηνία μπορεί επίσης να έχει δική του υπενθύμιση.",
+"The date decides which month an expense belongs to.":"Η ημερομηνία καθορίζει σε ποιον μήνα ανήκει ένα έξοδο.","Bills (mobile phone, electricity, water, internet, Κοινόχρηστα and any category you mark as a bill) start as one-time payments, so you add one each time you pay and can compare them.":"Οι λογαριασμοί (κινητό, ρεύμα, νερό, διαδίκτυο, Κοινόχρηστα και κάθε κατηγορία που ορίζετε ως λογαριασμό) ξεκινούν ως εφάπαξ πληρωμές, ώστε να προσθέτετε μία κάθε φορά που πληρώνετε και να τις συγκρίνετε.","Choose another How often if a bill is always the same amount.":"Επιλέξτε άλλο «Πόσο συχνά» αν ένας λογαριασμός έχει πάντα το ίδιο ποσό.","When you add a bill you can choose Set a reminder: how often it repeats and when it is next due. Paying the bill moves the reminder on to its next date.":"Όταν προσθέτετε λογαριασμό μπορείτε να επιλέξετε Ορισμός υπενθύμισης: πόσο συχνά επαναλαμβάνεται και πότε λήγει ξανά. Η πληρωμή του λογαριασμού μεταφέρει την υπενθύμιση στην επόμενη ημερομηνία.","A one-time expense dated in the future can have a reminder of its own too.":"Ένα εφάπαξ έξοδο με μελλοντική ημερομηνία μπορεί επίσης να έχει δική του υπενθύμιση.","Changing amounts":"Ποσά που αλλάζουν","If something repeats but its amount changes (like electricity), tick The amount changes each time: you add each payment when it comes, and the months ahead show an estimate.":"Αν κάτι επαναλαμβάνεται αλλά το ποσό του αλλάζει (όπως το ρεύμα), επιλέξτε «Το ποσό αλλάζει κάθε φορά»: προσθέτετε κάθε πληρωμή όταν έρθει, και οι επόμενοι μήνες δείχνουν μια εκτίμηση.",
 "Track what you spend, see what is left of your budget, and never miss a bill. Quick start:":"Καταγράψτε τα έξοδά σας, δείτε τι απομένει από τον προϋπολογισμό σας και μην ξεχνάτε ποτέ έναν λογαριασμό. Γρήγορη εκκίνηση:",
 "airplane":"αεροπλάνο","bank":"τράπεζα","bolt":"κεραυνός","book":"βιβλίο","building":"κτίριο","car":"αυτοκίνητο","cart":"καλάθι","cup":"φλιτζάνι","drop":"σταγόνα","dumbbell":"αλτήρας","flame":"φλόγα","fork":"πιρούνι","fuel":"καύσιμα","gift":"δώρο","grid":"πλέγμα","heart":"καρδιά","house":"σπίτι","paw":"πατούσα","percent":"ποσοστό","phone":"τηλέφωνο","pill":"χάπι","plane":"αεροπλάνο","receipt":"απόδειξη","screen":"οθόνη","shield":"ασπίδα","ship":"πλοίο","shirt":"πουκάμισο","spark":"σπίθα","wifi":"wifi","wrench":"κλειδί",
 "Add client":"Προσθήκη πελάτη","Add goal":"Προσθήκη στόχου","Amount is after VAT":"Το ποσό είναι μετά το ΦΠΑ","Amount is before VAT":"Το ποσό είναι πριν το ΦΠΑ",
 "Clients":"Πελάτες","Copy as text":"Αντιγραφή ως κείμενο","Download CSV":"Λήψη CSV","Ends after (optional)":"Λήγει μετά (προαιρετικά)",
-"Goals track money you have set aside for something. They do not change the savings figures above.":"Οι στόχοι καταγράφουν χρήματα που έχετε βάλει στην άκρη για κάτι. Δεν αλλάζουν τα ποσά αποταμίευσης παραπάνω.",
+"Goals track money you have set aside for something.":"Οι στόχοι καταγράφουν χρήματα που έχετε βάλει στην άκρη για κάτι.","They do not change the savings figures above.":"Δεν αλλάζουν τα ποσά αποταμίευσης παραπάνω.",
 "I charge VAT on my invoices":"Χρεώνω ΦΠΑ στα τιμολόγιά μου","Monthly report":"Μηνιαία αναφορά","No VAT (0%)":"Χωρίς ΦΠΑ (0%)",
 "Pause an expense that repeats while you are not paying it, or end it for good. Past months stay exactly as they were.":"Θέστε σε παύση ένα έξοδο που επαναλαμβάνεται όσο δεν το πληρώνετε ή λήξτε το οριστικά. Οι προηγούμενοι μήνες μένουν ακριβώς όπως ήταν.",
 "Print / save as PDF":"Εκτύπωση / αποθήκευση ως PDF","Reach it by (optional)":"Να τον πετύχω έως (προαιρετικά)","Recurring expenses":"Επαναλαμβανόμενα έξοδα","Savings goals":"Στόχοι αποταμίευσης",
@@ -1484,10 +1484,19 @@ function walkTr(root){
   if(root.nodeType!==1||inNotr(root))return;
   var w=document.createTreeWalker(root,5,{acceptNode:function(n){return n.nodeType===1&&(n.tagName==="SCRIPT"||n.tagName==="STYLE"||n.hasAttribute("data-notr"))?2:1}}),n=root;
   do{if(n.nodeType===3)doText(n);else TRATTR.forEach(function(a){if(n.hasAttribute(a))doAttr(n,a)})}while(n=w.nextNode())}
-// "How it works" explanations start folded; each one remembers being opened, on this device
-(function(){var o={};try{o=JSON.parse(localStorage.getItem("xpence-hints")||"{}")||{}}catch(e){}
-  document.querySelectorAll("details.hintd").forEach(function(d){var k=d.getAttribute("data-hd");if(o[k])d.open=true;
-    d.addEventListener("toggle",function(){if(d.open)o[k]=1;else delete o[k];try{localStorage.setItem("xpence-hints",JSON.stringify(o))}catch(e){}})})})();
+// the ? with a card's "How it works": a click opens its explanation; the ? again, a click elsewhere or Esc closes it
+(function(){var cur=null;
+  function shut(){if(!cur)return;cur.b.setAttribute("aria-expanded","false");cur.p.hidden=true;cur=null}
+  // below the ? with its arrow on the ?, kept inside the window; above the ? when there is no room below; scrolling when there is room on neither side
+  function place(){if(!cur)return;var p=cur.p;p.classList.remove("fit");
+    var r=cur.b.getBoundingClientRect(),i=cur.b.querySelector("svg").getBoundingClientRect(),h=p.offsetHeight,x=i.left+i.width/2,gap=10,
+      l=Math.max(12,Math.min(x-36,document.documentElement.clientWidth-p.offsetWidth-12)),below=r.bottom+gap+h<=window.innerHeight-8,above=r.top-gap-h>=8,fit=!below&&!above;
+    p.classList.toggle("fit",fit);p.classList.toggle("up",!below&&above);p.style.left=l+"px";p.style.top=(fit?8:below?r.bottom+gap:r.top-gap-h)+"px";p.style.setProperty("--ax",(x-l)+"px")}
+  document.addEventListener("click",function(e){if(cur&&cur.p.contains(e.target))return;
+    var b=e.target.closest?e.target.closest(".form-help"):null,same=b&&cur&&cur.b===b;shut();if(!b||same)return;
+    cur={b:b,p:$(b.getAttribute("aria-controls"))};document.body.appendChild(cur.p);cur.p.hidden=false;b.setAttribute("aria-expanded","true");place()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur){var b=cur.b;shut();b.focus()}});
+  window.addEventListener("scroll",function(e){if(cur&&e.target!==cur.p)place()},{passive:true,capture:true});window.addEventListener("resize",place)})();
 function applyLang(){
   if(typeof document==="undefined"||!document.createTreeWalker||!ORIG)return;
   var r=document.documentElement;if(r)r.lang=LANG;
@@ -2143,6 +2152,11 @@ function trYear(){return trY==null?Math.floor(idxOf(today())/12):trY}
 // the chosen month's name under the chart is drawn in the accent colour, bold
 function trMark(){var ls=document.querySelectorAll("#trapx .apexcharts-xaxis-label");
   Array.prototype.forEach.call(ls,function(l,m){var on=trSel!=null&&m===trSel%12;l.classList.toggle("sel",on)})}
+// the details under the chart take 1 to 4 lines depending on the month; they keep the height of the tallest month of the
+// year, so the card (and the page under it) doesn't grow and shrink while the mouse moves over the chart
+function trFit(){var el=$("trd");if(!el||trSel==null)return;var Y=Math.floor(trSel/12),mx=0;el.style.minHeight="";
+  for(var m=0;m<12;m++){trDetail(Y*12+m);mx=Math.max(mx,Math.ceil(el.getBoundingClientRect().height))}el.style.minHeight=mx?mx+"px":"";trDetail(trSel)}
+window.addEventListener("resize",function(){clearTimeout(trFit.t);trFit.t=setTimeout(trFit,150)});
 function trPick(i){var Y=trYear();if(Math.floor(i/12)!==Y)return;trSel=i;trMark();trDetail(i)}
 function renderTrend(){
   var box=$("trc");if(!box||state.simple)return;var sl=box.closest(".slot");if(sl&&sl.hidden){if(trChart){trChart.destroy();trChart=null}trKey="";return}
@@ -2167,7 +2181,7 @@ function renderTrend(){
   // the chart gets a box of its own: ApexCharts redraws whenever its parent changes size, and the details under it change height on every hover
   box.innerHTML=hd+lg+'<div class="trwrap"><div class="trapx" id="trapx" tabindex="0" role="img" aria-label="'+esc(t("Spending by month, ","Έξοδα ανά μήνα, ")+Y+t(". Use the left and right arrows to go through the months.",". Με τα βέλη αριστερά και δεξιά περνάτε από μήνα σε μήνα."))+'"></div></div><div class="trd" id="trd" aria-live="polite"></div>'+tb;
   if(tabOpen)box.querySelector(".trtab").open=true;
-  var pick=trSel!=null&&Math.floor(trSel/12)===Y?trSel:(Y===Math.floor(cur/12)?cur:Y*12+11);trDetail(pick);trSel=pick;
+  var pick=trSel!=null&&Math.floor(trSel/12)===Y?trSel:(Y===Math.floor(cur/12)?cur:Y*12+11);trSel=pick;trFit();
   apexLoad(function(){var el=$("trapx");if(!el||trKey!==key)return;
     var TR3=LANG==="el"?TR3_EL:TR3_EN,fut=function(m){return Y*12+m>cur},bud=bu.map(function(v){return v>0?v:null}),series,colors,stroke,disc=[];
     if(type==="bar"){
@@ -2249,7 +2263,8 @@ function wiSumHTML(rows){var T=wiTotals(rows),t=X;
   if(T.sv<=0)return t("Drag a slider to see what you would save by cutting an expense. Nothing changes until you press Apply.","Σύρετε ένα ρυθμιστικό για να δείτε πόσα θα εξοικονομούσατε περικόπτοντας ένα έξοδο. Τίποτα δεν αλλάζει μέχρι να πατήσετε Εφαρμογή.");
   return t("You would save ","Θα εξοικονομούσατε ")+'<b>'+fmt(T.sv)+t(" a month","/μήνα")+'</b> · <b>'+fmt(T.sv*12)+t(" a year","/έτος")+'</b>'+(T.tot>0?'<br>'+t("This month: ","Αυτόν τον μήνα: ")+fmt(T.tot)+' → '+fmt(Math.max(0,T.tot-T.sv)):"")}
 function wiLine(r){var p=wiP[r.k]||0;if(!p)return '<span>'+X("No change","Καμία αλλαγή")+'</span>';
-  return '<span>'+X("Save ","Εξοικονόμηση ")+'<b>'+fmt(r.m*p/100)+X("/mo","/μήνα")+'</b> · <b>'+fmt(r.m*p*.12)+X("/yr","/έτος")+'</b></span>'+(r.id?'<button type="button" class="ghost" data-wiap="'+esc(r.k)+'">'+X("Apply","Εφαρμογή")+'</button>':'')}
+  // one line only, so the rows under it don't move while the slider is dragged; the year is in the summary above
+  return '<span>'+X("Save ","Οικονομία ")+'<b>'+fmt(r.m*p/100)+X("/mo","/μήνα")+'</b></span>'+(r.id?'<button type="button" class="ghost" data-wiap="'+esc(r.k)+'">'+X("Apply","Εφαρμογή")+'</button>':'')}
 function renderWhatIf(){var box=$("wif");if(!box||state.simple||!shown("whatif"))return;
   var rows=wiRows();
   if(!rows.length){box.innerHTML='<div class="empty">'+X("Add a recurring expense or a bill to try this out.","Προσθέστε ένα επαναλαμβανόμενο έξοδο ή λογαριασμό για να το δοκιμάσετε.")+'</div>';return}
@@ -2257,7 +2272,17 @@ function renderWhatIf(){var box=$("wif");if(!box||state.simple||!shown("whatif")
   box.innerHTML='<div class="wsum" id="wis" aria-live="polite">'+wiSumHTML(rows)+'</div>'+rows.map(function(r){var p=wiP[r.k]||0;
     return '<div class="wir" data-wik="'+esc(r.k)+'"><div class="wt"><span>'+esc(r.n)+(r.bill?' <small>('+X("bill","λογαριασμός")+')</small>':'')+'</span><span>'+fmt(r.m)+X("/mo","/μήνα")+'</span></div>'+
       '<input type="range" min="0" max="100" step="1" value="'+Math.round(p)+'" data-wik="'+esc(r.k)+'" aria-label="'+esc(X("Cut “"+r.n+"” by percent","Περικοπή «"+r.n+"» κατά ποσοστό"))+'"><div class="wnew"><label>'+X("Or type a new amount per month","Ή πληκτρολογήστε νέο ποσό ανά μήνα")+'<input type="text" data-num inputmode="decimal" class="wiv" min="0" max="'+r.m.toFixed(2)+'" step="0.01" value="'+(r.m*(1-p/100)).toFixed(2)+'" data-wik="'+esc(r.k)+'"></label></div><div class="ws"><span class="wpc">'+(Math.round(p*10)/10)+'%</span><span class="wl">'+wiLine(r)+'</span></div></div>'}).join("")+
-    '<button type="button" class="ghost" id="wireset" style="margin-top:8px">'+X("Reset sliders","Μηδενισμός")+'</button>'}
+    '<button type="button" class="ghost" id="wireset" style="margin-top:8px">'+X("Reset sliders","Μηδενισμός")+'</button>';wiFit()}
+// the summary and each row's line keep the height of their longest text (no cut, half, everything cut), so the card
+// doesn't grow and shrink, and move what is under it, while a slider is dragged
+function wiFit(){var s=$("wis");if(!s)return;var rows=wiRows(),keep=wiP,ws=document.querySelectorAll("#wif .wir"),hs=[0],ls=[];
+  function fill(){s.innerHTML=wiSumHTML(rows);rows.forEach(function(r,i){var w=ws[i];if(!w)return;w.querySelector(".wpc").textContent=(Math.round((wiP[r.k]||0)*10)/10)+"%";w.querySelector(".wl").innerHTML=wiLine(r)})}
+  s.style.minHeight="";Array.prototype.forEach.call(ws,function(w){w.querySelector(".ws").style.minHeight=""});
+  [0,50,100].forEach(function(p){wiP={};if(p)rows.forEach(function(r){wiP[r.k]=p});fill();
+    hs.push(Math.ceil(s.getBoundingClientRect().height));Array.prototype.forEach.call(ws,function(w,i){ls[i]=Math.max(ls[i]||0,Math.ceil(w.querySelector(".ws").getBoundingClientRect().height))})});
+  wiP=keep;fill();var mx=Math.max.apply(null,hs);s.style.minHeight=mx?mx+"px":"";
+  Array.prototype.forEach.call(ws,function(w,i){w.querySelector(".ws").style.minHeight=ls[i]?ls[i]+"px":""})}
+window.addEventListener("resize",function(){clearTimeout(wiFit.t);wiFit.t=setTimeout(wiFit,150)});
 document.addEventListener("input",function(e){var r=e.target;if(!r.matches||!r.matches('#wif input[type=range],#wif input.wiv'))return;
   var k=r.getAttribute("data-wik"),rows=wiRows(),row=rows.filter(function(x){return x.k===k})[0];if(!row)return;
   var w=r.closest(".wir"),rg=w.querySelector("input[type=range]"),nv=w.querySelector("input.wiv");
@@ -2285,9 +2310,9 @@ accBoot();
   window.addEventListener("scroll",later,{passive:true});window.addEventListener("resize",later);
   if(window.ResizeObserver){var ro=new ResizeObserver(later);els().forEach(function(el){ro.observe(el)})}
   update()})();
-// scrolling lists: a gap between the rows and the scrollbar, only while a scrollbar takes up room (overlay scrollbars take none).
-// Most lists are drawn anew with the page, so new ones are picked up as they appear
-if(window.ResizeObserver)(function(){var seen=new WeakSet(),ro=new ResizeObserver(function(es){es.forEach(function(e){var el=e.target;el.classList.toggle("sbar",el.offsetWidth>el.clientWidth)})});
+// scrolling lists: a gap between the rows and the scrollbar whenever the list scrolls. Overlay scrollbars (Firefox, phones)
+// take no room and would sit on top of the amounts otherwise. Most lists are drawn anew with the page, so new ones are picked up as they appear
+if(window.ResizeObserver)(function(){var seen=new WeakSet(),ro=new ResizeObserver(function(es){es.forEach(function(e){var el=e.target;el.classList.toggle("sbar",el.scrollHeight>el.clientHeight+1)})});
   function watch(){document.querySelectorAll(".scl").forEach(function(el){if(!seen.has(el)){seen.add(el);ro.observe(el)}})}
   watch();new MutationObserver(watch).observe(document.querySelector("main"),{childList:true,subtree:true})})();
 // dropdowns: the browser's own list of options cannot be styled (some systems draw it translucent and blurred), so it is drawn here.

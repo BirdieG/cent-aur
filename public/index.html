@@ -192,9 +192,9 @@ details[open]>summary::before{transform:rotate(90deg)}
 .cols{display:flex;flex-direction:column}
 .col{display:flex;flex-direction:column;min-width:0}
 #colM{order:1}#colL{order:2}#colR{order:3}
-@media (min-width:860px){main{max-width:1160px}.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:20px;align-items:start}#colM{grid-column:1;grid-row:1/span 2;order:0}#colL{grid-column:2;grid-row:1;order:0}#colR{grid-column:2;grid-row:2;order:0}}
-@media (min-width:1240px){main{max-width:1560px}.cols{grid-template-columns:340px minmax(0,1fr) 330px}#colL{grid-column:1;grid-row:1;position:sticky;top:var(--st,16px)}#colM{grid-column:2;grid-row:1}#colR{grid-column:3;grid-row:1;position:sticky;top:var(--st,16px)}body:not(.editing) .cols #colL,body:not(.editing) .cols #colR{align-self:start}}
-@media (min-width:1240px){body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))){grid-template-columns:minmax(0,1fr) 330px}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colL{display:none}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colM{grid-column:1}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colR{grid-column:2}}
+@media (min-width:860px){main{max-width:1160px}.cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;column-gap:20px;align-items:start}#colM{grid-column:1;grid-row:1/span 2;order:0}#colL{grid-column:2;grid-row:1;order:0}#colR{grid-column:2;grid-row:2;order:0}}
+@media (min-width:1240px){main{max-width:1560px}.cols{grid-template-columns:360px minmax(0,1fr) 370px}#colL{grid-column:1;grid-row:1;position:sticky;top:var(--st,16px)}#colM{grid-column:2;grid-row:1}#colR{grid-column:3;grid-row:1;position:sticky;top:var(--st,16px)}body:not(.editing) .cols #colL,body:not(.editing) .cols #colR{align-self:start}}
+@media (min-width:1240px){body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))){grid-template-columns:minmax(0,1fr) 370px}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colL{display:none}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colM{grid-column:1}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colR{grid-column:2}}
 .calcbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .calcbar button{display:inline-flex;align-items:center;gap:8px}
 .calcbar .ib{margin:0;width:26px;height:26px;border-radius:7px}.calcbar .ib svg{width:16px;height:16px}
@@ -324,8 +324,8 @@ body.editing #colL,body.editing #colR{position:static;max-height:none;overflow:v
 .slot[hidden]{display:none!important}
 @media (min-width:860px){body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,1fr)}body.nL.nR:not(.editing) #colM{grid-column:1;grid-row:1}}
 @media (min-width:1240px){
-body.nL:not(.editing) .cols{grid-template-columns:minmax(0,1fr) 330px}body.nL:not(.editing) #colL{display:none}body.nL:not(.editing) #colM{grid-column:1}body.nL:not(.editing) #colR{grid-column:2}
-body.nR:not(.editing) .cols{grid-template-columns:340px minmax(0,1fr)}body.nR:not(.editing) #colR{display:none}
+body.nL:not(.editing) .cols{grid-template-columns:minmax(0,1fr) 370px}body.nL:not(.editing) #colL{display:none}body.nL:not(.editing) #colM{grid-column:1}body.nL:not(.editing) #colR{grid-column:2}
+body.nR:not(.editing) .cols{grid-template-columns:360px minmax(0,1fr)}body.nR:not(.editing) #colR{display:none}
 body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,900px);justify-content:center}body.nL.nR:not(.editing) #colM{grid-column:1}}
 .wir{padding:10px 0;border-bottom:1px solid var(--line)}.wir:last-of-type{border-bottom:0}
 .wir .wt{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.wir .wt span:last-child{color:var(--muted);white-space:nowrap}
@@ -333,7 +333,7 @@ body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,900px);justify-con
 .wir .ws{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);min-height:1.9em}
 .wir .ws b{color:var(--accent)}.wir .ws{flex-wrap:wrap;justify-content:flex-start;gap:4px 10px}.wir .wl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wir .wpc{min-width:2.8em;font-weight:600;color:var(--text)}
 .wir .ws button{padding:2px 10px;font-size:.78rem}
-.wir .wnew{font-size:.8rem;color:var(--muted)}.wir .wnew label{display:flex;gap:8px;align-items:center;justify-content:space-between}.wir .wnew input{width:96px;padding:4px 8px;text-align:right}
+.wir .wnew{font-size:.8rem;color:var(--muted)}.wir .wnew label{display:flex;gap:8px;align-items:center;justify-content:space-between}.wir .wnew input{width:76px;padding:4px 8px;text-align:right}
 .wsum{font-size:.9rem;line-height:1.5;padding:8px 10px;background:var(--bg);border-radius:10px;margin-bottom:6px}
 .wsum b{color:var(--accent)}
 
@@ -378,7 +378,31 @@ body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,900px);justify-con
 .endw{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem}.endw input{flex:1;min-width:0}
 .ntw{grid-column:1/-1}.nlk{border:0;background:none;padding:0;color:var(--accent);font-size:.85rem;cursor:pointer}#note{display:block;width:100%;box-sizing:border-box;resize:vertical}#note[hidden]{display:none}
 .nt{display:flex;gap:5px;align-items:flex-start;width:100%;margin-top:4px;padding:0;border:0;border-radius:0;background:none;color:var(--muted);font-size:.8rem;text-align:left;cursor:pointer}.nt svg{flex:none;width:13px;height:13px;margin-top:2px}.nt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt.full span{white-space:pre-wrap;overflow-wrap:anywhere}
-.hintd>summary{justify-content:flex-start;padding:0;margin-top:8px;color:var(--muted);font-size:.85rem;width:max-content;max-width:100%}.hintd>summary::before{margin-right:6px}.hintd .hint{margin-top:4px}.of+.hintd{margin-bottom:14px}
+/* a ? beside a card's title that opens a short explanation (Tabler's form helper, drawn here so no library is needed) */
+.head.hhelp{justify-content:flex-start}
+.hlpw[hidden]{display:none}.hlpw{display:inline-flex}
+button.form-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-height:0;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted);cursor:pointer}
+button.form-help:hover,button.form-help[aria-expanded="true"]{background:var(--accent);color:var(--accent-text)}
+button.form-help:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.form-help::after{content:"";position:absolute;inset:-13px}
+/* it floats above the page in the opposite colours, so it does not read as part of a card; app.js places it and its arrow (--ax) */
+.hlpp{position:fixed;z-index:65;top:0;left:0;width:min(320px,calc(100vw - 24px));padding:14px 16px;background:var(--text);color:var(--card);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.38);font-size:.88rem;line-height:1.5;font-weight:400}
+.hlpp::before{content:"";position:absolute;top:-6px;left:var(--ax,24px);width:12px;height:12px;margin-left:-6px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.hlpp.up::before{top:auto;bottom:-6px}
+.hlpp.lg{width:min(400px,calc(100vw - 24px))}
+/* taller than the room above and below it: it scrolls, and the arrow is left out because a scrolling box would cut it off */
+.hlpp.fit{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto}.hlpp.fit::before{display:none}
+.hlpp p.hlph{font-weight:700;margin:14px 0 2px}
+/* where a card has no title to sit beside, the ? stands in its own row with the words next to it */
+.hlpr{margin-top:8px}
+button.form-help.wl{width:auto;height:auto;gap:6px;border-radius:6px;font-size:.85rem;font-weight:400}
+button.form-help.wl,button.form-help.wl:hover,button.form-help.wl[aria-expanded="true"]{background:none;color:var(--muted)}
+button.form-help.wl::after{inset:-8px}
+.wl .ico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--muted) 16%,transparent)}
+.wl:hover .ico,.wl[aria-expanded="true"] .ico{background:var(--accent);color:var(--accent-text)}
+.hlpp p{position:relative;margin:0 0 10px}.hlpp p:last-child{margin-bottom:0}
+.hlpp .hlpt{font-weight:700}
+.hlpp .hlpf{padding:8px 12px;background:color-mix(in srgb,var(--card) 16%,transparent);border-radius:8px;font-weight:600}
 .recd>summary{color:var(--accent);font-weight:600}#sec2>details:last-child{border-bottom:1px solid var(--line)}
 .rr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .rr:first-child{border-top:none}.rr small{display:block;color:var(--muted)}
@@ -455,7 +479,7 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
 .hbar button[aria-expanded="true"],.hbar .hmb[aria-expanded="true"],button.isopen{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 /* phones: everything tappable at least 40px tall, row icons 44px (set with the expense rows above) */
 @media (max-width:620px){input[type=checkbox],.vyw input{width:20px;height:20px;flex:none}.chip,.bchip,.mc,.tgc{min-height:40px}.nlk{min-height:40px;display:inline-flex;align-items:center}
-  summary,.hintd>summary,.mbd summary{min-height:40px;align-items:center}.mbd summary{padding:10px 0}.hintd>summary{display:flex}
+  summary,.mbd summary{min-height:40px;align-items:center}.mbd summary{padding:10px 0}
   /* iPhone zooms the page into any box with text under 16px */
   .ddm button{min-height:44px}input,select,textarea{font-size:max(1em,16px)}.ordsel,.rq input,.endw input{font-size:16px}
   /* Clear all moves under the list (app.js), away from sort and currency */
@@ -626,13 +650,20 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
 <div class="col" id="colL">
 <div class="slot" data-card="savings"><div class="ctl" hidden><b>Savings</b><span class="cb"><button type="button" data-mv="u" aria-label="Move up">▲</button><button type="button" data-mv="d" aria-label="Move down">▼</button><button type="button" data-mv="l" aria-label="Move left">◀</button><button type="button" data-mv="r" aria-label="Move right">▶</button></span></div>
 <div class="card">
-  <div class="head"><h2>Savings</h2></div>
+  <div class="head hhelp"><h2>Savings</h2><span class="hlpw" id="shd"><button type="button" class="form-help" aria-label="How it works" title="How it works" aria-expanded="false" aria-controls="shp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a3.5 3 0 0 1 3.5-3h1a3.5 3 0 0 1 3.5 3 3 3 0 0 1-2 3 3 4 0 0 0-2 4"/><path d="M12 19v.01"/></svg></button></span>
+    <div class="hlpp" id="shp" hidden>
+      <p class="hlpt">How it works</p>
+      <p>Real savings are worked out for each completed month:</p>
+      <p class="hlpf">Your salary + extra money − what you actually spent</p>
+	  <p>Planned savings per month = salary − default budget</p>
+	  <p>Extra money into savings this year = extra salaries, one-offs</p>
+      <p>Whatever you don’t spend of your budget counts as saved.</p>
+    </div></div>
   <div id="sh" class="hint"></div>
-  <details class="hintd" id="shd" data-hd="savings"><summary>How it works</summary><p class="hint">Real savings = your salary plus any extra money (extra salaries, one-offs), minus what you actually spent, for each completed month. Whatever you don’t spend of your budget counts as saved.</p></details>
   <div id="sv2">
     <div class="yb" style="margin-top:0"><span id="avgl">Monthly income (salary)</span><b id="avg">0.00</b></div>
-    <div class="yb" style="margin-top:0"><span>Planned savings per month (salary − default budget)</span><b id="ps">0.00</b></div>
-    <div class="yb" style="margin-top:0"><span>Extra money going to savings this year (extra salaries, one-offs)</span><b id="xv">0.00</b></div>
+    <div class="yb" style="margin-top:0"><span>Planned savings per month</span><b id="ps">0.00</b></div>
+    <div class="yb" style="margin-top:0"><span>Extra money into savings this year</span><b id="xv">0.00</b></div>
     <div class="yb" style="margin-top:0"><span>Planned savings per year (including extras)</span><b id="pys">0.00</b></div>
     <div class="yb" style="margin-top:0"><span id="rsl">Real savings so far</span><b id="rs">0.00</b></div>
     <div class="hint" id="rsd"></div>
@@ -650,7 +681,12 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
 </div>
 <div class="slot" data-card="goals"><div class="ctl" hidden><b>Savings goals</b><span class="cb"><button type="button" data-mv="u" aria-label="Move up">▲</button><button type="button" data-mv="d" aria-label="Move down">▼</button><button type="button" data-mv="l" aria-label="Move left">◀</button><button type="button" data-mv="r" aria-label="Move right">▶</button></span></div>
 <div class="card">
-  <div class="head"><h2>Savings goals</h2></div>
+  <div class="head hhelp"><h2>Savings goals</h2><span class="hlpw"><button type="button" class="form-help" aria-label="How it works" title="How it works" aria-expanded="false" aria-controls="gop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a3.5 3 0 0 1 3.5-3h1a3.5 3 0 0 1 3.5 3 3 3 0 0 1-2 3 3 4 0 0 0-2 4"/><path d="M12 19v.01"/></svg></button></span>
+    <div class="hlpp" id="gop" hidden>
+      <p class="hlpt">How it works</p>
+      <p>Goals track money you have set aside for something.</p>
+      <p>They do not change the savings figures above.</p>
+    </div></div>
   <form id="gf" class="of">
     <input id="gn" class="w" placeholder="Goal (e.g. Holiday)" maxlength="60" required aria-label="Goal name">
     <input id="gt" type="text" data-num pattern="(?=.*[1-9])[0-9]*\.?[0-9]*" title="An amount above 0, e.g. 12.50" inputmode="decimal" step="0.01" min="0.01" placeholder="Target amount" required>
@@ -659,21 +695,24 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
     <span class="w" style="display:flex;gap:8px"><button class="primary" type="submit" id="gsb">Add goal</button><button class="ghost" type="button" id="gsc" hidden>Cancel</button></span>
   </form>
   <div id="glist"></div>
-  <details class="hintd" data-hd="goals"><summary>How it works</summary><p class="hint">Goals track money you have set aside for something. They do not change the savings figures above.</p></details>
 </div>
 </div>
 <div class="slot" data-card="extra"><div class="ctl" hidden><b>Extra money</b><span class="cb"><button type="button" data-mv="u" aria-label="Move up">▲</button><button type="button" data-mv="d" aria-label="Move down">▼</button><button type="button" data-mv="l" aria-label="Move left">◀</button><button type="button" data-mv="r" aria-label="Move right">▶</button></span></div>
 <div class="card">
-  <div class="head"><h2>Extra money</h2></div>
+  <div class="head hhelp"><h2>Extra money</h2><span class="hlpw"><button type="button" class="form-help" aria-label="How it works" title="How it works" aria-expanded="false" aria-controls="eop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a3.5 3 0 0 1 3.5-3h1a3.5 3 0 0 1 3.5 3 3 3 0 0 1-2 3 3 4 0 0 0-2 4"/><path d="M12 19v.01"/></svg></button></span>
+    <div class="hlpp" id="eop" hidden>
+      <p class="hlpt">How it works</p>
+      <p>&ldquo;To savings&rdquo; adds it to your savings.</p>
+      <p>&ldquo;To budget&rdquo; adds it to that month&rsquo;s spending budget.</p>
+    </div></div>
   <div class="ol">One-off money (a sale, a gift, stocks&hellip;)</div>
   <form id="eof" class="of">
     <input id="eod" type="date" required aria-label="Date">
     <input id="eoa" type="text" data-num pattern="(?=.*[1-9])[0-9]*\.?[0-9]*" title="An amount above 0, e.g. 12.50" inputmode="decimal" step="0.01" min="0.01" placeholder="Amount" required>
     <input id="eon" class="w" placeholder="What was it? (e.g. sold my bike)" maxlength="60">
-    <select id="eot" aria-label="Where does it go"><option value="savings">To savings</option><option value="budget">To budget</option></select>
-    <span style="display:flex;gap:8px"><button class="primary" type="submit" id="eob">Add</button><button class="ghost" type="button" id="eoc" hidden>Cancel</button></span>
+    <div class="w" style="display:flex;gap:8px"><select id="eot" aria-label="Where does it go" style="flex:1;min-width:0"><option value="savings">To savings</option><option value="budget">To budget</option></select>
+    <button class="primary" type="submit" id="eob">Add</button><button class="ghost" type="button" id="eoc" hidden>Cancel</button></div>
   </form>
-  <details class="hintd" data-hd="extra"><summary>How it works</summary><p class="hint">&ldquo;To savings&rdquo; adds it to your savings. &ldquo;To budget&rdquo; adds it to that month&rsquo;s spending budget.</p></details>
   <div id="eolist"></div>
 </div>
 </div>
@@ -718,7 +757,19 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
   </form>
   <p class="hint msug" id="msug" hidden></p>
   <p class="hint" id="lp"></p>
-  <details class="hintd" data-hd="add"><summary>How it works</summary><p class="hint">The date decides which month an expense belongs to. Bills (mobile phone, electricity, water, internet, Κοινόχρηστα and any category you mark as a bill) start as one-time payments, so you add one each time you pay and can compare them; choose another How often if a bill is always the same amount. When you add a bill you can choose Set a reminder: how often it repeats and when it is next due. Paying the bill moves the reminder on to its next date. If something repeats but its amount changes (like electricity), tick The amount changes each time: you add each payment when it comes, and the months ahead show an estimate. A one-time expense dated in the future can have a reminder of its own too.</p></details>
+  <div class="hlpr"><button type="button" class="form-help wl" aria-expanded="false" aria-controls="adp"><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8a3.5 3 0 0 1 3.5-3h1a3.5 3 0 0 1 3.5 3 3 3 0 0 1-2 3 3 4 0 0 0-2 4"/><path d="M12 19v.01"/></svg></span>How it works</button>
+    <div class="hlpp lg" id="adp" hidden>
+      <p class="hlpt">How it works</p>
+      <p>The date decides which month an expense belongs to.</p>
+      <p class="hlph">Bills</p>
+      <p>Bills (mobile phone, electricity, water, internet, Κοινόχρηστα and any category you mark as a bill) start as one-time payments, so you add one each time you pay and can compare them.</p>
+      <p>Choose another How often if a bill is always the same amount.</p>
+      <p class="hlph">Reminders</p>
+      <p>When you add a bill you can choose Set a reminder: how often it repeats and when it is next due. Paying the bill moves the reminder on to its next date.</p>
+      <p>A one-time expense dated in the future can have a reminder of its own too.</p>
+      <p class="hlph">Changing amounts</p>
+      <p>If something repeats but its amount changes (like electricity), tick The amount changes each time: you add each payment when it comes, and the months ahead show an estimate.</p>
+    </div></div>
 </div>
 </div>
 <div class="slot" data-card="expenses"><div class="ctl" hidden><b>Expenses</b><span class="cb"><button type="button" data-mv="u" aria-label="Move up">▲</button><button type="button" data-mv="d" aria-label="Move down">▼</button><button type="button" data-mv="l" aria-label="Move left">◀</button><button type="button" data-mv="r" aria-label="Move right">▶</button></span></div>
