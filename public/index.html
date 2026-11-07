@@ -375,6 +375,10 @@ body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,900px);justify-con
 .tg{font-size:.72rem;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--accent);cursor:pointer;line-height:1.5}
 .tg:hover{border-color:var(--accent)}
 #tags,#endw{grid-column:span 2}
+/* a narrow Add expense form (the middle column between both side columns): Category gets two columns so its name shows, Tags one,
+   and the date and How often keep the width they need */
+.slot[data-card="add"]>.card{container:addc/inline-size}
+@media (min-width:621px){@container addc (max-width:640px){#f{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(144px,1fr) minmax(100px,1fr)}#f #dd{grid-column:span 2}#f #tags{grid-column:span 1}#f #endw{grid-column:1/-1}#f>.fa{grid-column:3/-1}}}
 .endw{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem}.endw input{flex:1;min-width:0}
 .ntw{grid-column:1/-1}.nlk{border:0;background:none;padding:0;color:var(--accent);font-size:.85rem;cursor:pointer}#note{display:block;width:100%;box-sizing:border-box;resize:vertical}#note[hidden]{display:none}
 .nt{display:flex;gap:5px;align-items:flex-start;width:100%;margin-top:4px;padding:0;border:0;border-radius:0;background:none;color:var(--muted);font-size:.8rem;text-align:left;cursor:pointer}.nt svg{flex:none;width:13px;height:13px;margin-top:2px}.nt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt.full span{white-space:pre-wrap;overflow-wrap:anywhere}
