@@ -584,6 +584,11 @@ with sync_playwright() as pw:
     C.select_option("#freq", "0")
     saved_after(C, lambda: C.click("#sb"))
     C.wait_for_timeout(400)
+    # Categories & bills (and Merchants) live in Settings, a panel from the right edge
+    C.click("#gear"); C.wait_for_selector("#opt", state="visible"); C.wait_for_timeout(400)  # it slides in
+    check(C.evaluate("(() => { const r = document.getElementById('opt').getBoundingClientRect(); return Math.round(r.right) === innerWidth && r.top === 0 && document.getElementById('optbd').classList.contains('show') })()"),
+          "Settings opens as a panel on the right edge, over a dimmed page")
+    check(not C.query_selector('.slot[data-card="side"]'), "Categories & bills is no longer a card on the page")
     C.click("#mrt"); C.fill("#mrq", "My Own Shop")
     C.select_option("#mrnc", "Leisure")
     saved_after(C, lambda: C.click('#mrl [data-ml="new"]'))
@@ -597,6 +602,8 @@ with sync_playwright() as pw:
     check([m["c"] for m in d["mer"].values() if m.get("u")] == ["Fun"], "an own merchant follows the category's new name")
     C.click("#cadd")
     C.wait_for_timeout(400)
+    C.mouse.click(20, 400); C.wait_for_timeout(400)  # it slides out
+    check(C.is_hidden("#opt") and C.is_hidden("#optbd"), "a click on the dimmed page closes Settings")
 
     # ---- every message the server can send has Greek
     js = C.evaluate("fetch('/app.js').then(r=>r.text())")

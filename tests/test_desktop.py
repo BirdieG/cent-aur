@@ -77,6 +77,23 @@ with sync_playwright() as pw:
         page.click("#pfx")
         add_expense(page, "Offline coffee", 3.5)
 
+        # the page's newer parts work in the app too: Settings is a panel from the right with Categories & bills in it,
+        # the calculator sits in the top bar with Close all on its left, and Simple view uses the whole width
+        page.click("#gear"); page.wait_for_timeout(400)
+        check(page.evaluate("(() => { const r = document.getElementById('opt').getBoundingClientRect(); return Math.round(r.right) === innerWidth && r.top === 0 })()"),
+              "Settings opens as a panel on the right edge")
+        page.click("#cadd")
+        check(page.is_visible("#cl .crow"), "Categories & bills is in Settings")
+        page.click("#cadd"); page.click("#optx"); page.wait_for_timeout(400)
+        page.click("#calcb")
+        check(page.evaluate("(() => { const x = document.getElementById('calcx').getBoundingClientRect(), c = document.getElementById('calcb').getBoundingClientRect(); return document.querySelectorAll('.calc').length === 1 && x.right <= c.left })()"),
+              "the calculator opens from the top bar, with Close all on its left")
+        page.click("#calcx")
+        check(page.evaluate("document.querySelectorAll('.calc').length") == 0, "Close all closes it")
+        page.click("#simpleb"); page.wait_for_timeout(300)
+        check(page.evaluate("document.getElementById('colM').offsetWidth >= 1000"), "Simple view uses the whole width")
+        page.click("#simpleb"); page.wait_for_timeout(300)
+
         page.click("#gear")
         check(page.is_visible("#autos"), "Options show Start with Windows")
         check(not page.is_checked("#autos"), "Start with Windows starts off")

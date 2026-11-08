@@ -178,7 +178,7 @@ details[open]>summary::before{transform:rotate(90deg)}
 #cn,#cg{width:100%;background:var(--card)}
 .gm{color:var(--muted);font-size:.8rem;margin-top:4px}
 .ib.gi svg{width:26px;height:26px}
-.cf label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cf label{display:flex;align-items:center;gap:8px}.cf label input{flex:none}
 
 #cd{width:90px}
 .ip{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px}
@@ -192,12 +192,8 @@ details[open]>summary::before{transform:rotate(90deg)}
 .cols{display:flex;flex-direction:column}
 .col{display:flex;flex-direction:column;min-width:0}
 #colM{order:1}#colL{order:2}#colR{order:3}
-@media (min-width:860px){main{max-width:1160px}.cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;column-gap:20px;align-items:start}#colM{grid-column:1;grid-row:1/span 2;order:0}#colL{grid-column:2;grid-row:1;order:0}#colR{grid-column:2;grid-row:2;order:0}}
-@media (min-width:1240px){main{max-width:1560px}.cols{grid-template-columns:360px minmax(0,1fr) 370px}#colL{grid-column:1;grid-row:1;position:sticky;top:var(--st,16px)}#colM{grid-column:2;grid-row:1}#colR{grid-column:3;grid-row:1;position:sticky;top:var(--st,16px)}body:not(.editing) .cols #colL,body:not(.editing) .cols #colR{align-self:start}}
-@media (min-width:1240px){body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))){grid-template-columns:minmax(0,1fr) 370px}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colL{display:none}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colM{grid-column:1}body.simple:not(.editing) .cols:not(:has(#colL .slot:not([data-card="savings"]):not([data-card="extra"]):not([data-card="bills"]):not([data-card="bycat"]):not([data-card="goals"]))) #colR{grid-column:2}}
-.calcbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.calcbar button{display:inline-flex;align-items:center;gap:8px}
-.calcbar .ib{margin:0;width:26px;height:26px;border-radius:7px}.calcbar .ib svg{width:16px;height:16px}
+@media (min-width:860px){main{max-width:1200px}.cols{display:grid;grid-template-columns:minmax(0,1fr) var(--cwr);column-gap:20px;align-items:start}#colM{grid-column:1;grid-row:1/span 2;order:0}#colL{grid-column:2;grid-row:1;order:0}#colR{grid-column:2;grid-row:2;order:0}}
+@media (min-width:1240px){main{max-width:1680px}.cols{grid-template-columns:var(--cwl) minmax(0,1fr) var(--cwr)}#colL{grid-column:1;grid-row:1;position:sticky;top:var(--st,16px)}#colM{grid-column:2;grid-row:1}#colR{grid-column:3;grid-row:1;position:sticky;top:var(--st,16px)}body:not(.editing) .cols #colL,body:not(.editing) .cols #colR{align-self:start}}
 .calc{position:fixed;z-index:50;width:236px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.35);outline:none;user-select:none;touch-action:none}
 .calc:focus-within{border-color:var(--accent)}
 .ch{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 4px 12px;cursor:move;color:var(--muted);font-size:.85rem}
@@ -277,6 +273,11 @@ html[lang="el"] .hp-en{display:none}
 html:not([lang="el"]) .hp-el{display:none}
 .editb{padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted)}
 .editb:hover,.editb[aria-pressed="true"]{color:var(--text)}
+/* Reset layout (shown in Edit mode) looks like the other buttons in the bar and stays on one line */
+.hbar .editr{display:flex;align-items:center;gap:6px;padding:6px 10px;font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap}.hbar .editr:hover{color:var(--text)}
+.hbar .editr[hidden]{display:none}
+/* below 1600px the bar is full: just the icon, the words are its tooltip */
+@media (max-width:1599px){.hbar .editr span{display:none}.hbar .editr{padding:6px 8px}}
 .ctl{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accent);color:var(--accent-text);border-radius:12px 12px 0 0;padding:5px 10px;font-size:.82rem;cursor:grab}
 .ctl[hidden]{display:none}
 .ctl button{background:rgba(255,255,255,.22);color:inherit;border:none;padding:2px 8px;border-radius:6px;margin-left:4px;cursor:pointer}
@@ -306,10 +307,33 @@ body.editing #colL,body.editing #colR{position:static;max-height:none;overflow:v
 @media (max-width:620px){.dlgcls{display:block;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:100%;min-height:48px;margin-top:18px;font-weight:600;background:var(--card);box-shadow:0 -8px 16px var(--card)}}
 .hp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;width:min(560px,100%);box-shadow:0 16px 48px rgba(0,0,0,.4)}
 .hp h3{margin:16px 0 4px;font-size:.95rem;color:var(--accent)}
-.hp p,.hp li{font-size:.88rem;line-height:1.5;color:var(--text);margin:4px 0}
+/* Help's running text a step softer than full white (easier on the eyes in dark mode); bold words keep the full colour */
+.hp p,.hp li{font-size:.88rem;line-height:1.5;color:color-mix(in srgb,var(--text) 82%,var(--card));margin:4px 0}.hp p b,.hp li b{color:var(--text)}
 .hp ul{margin:4px 0;padding-left:20px}
 .hp .hint{color:var(--muted)}
 .opt{position:absolute;right:0;top:100%;z-index:60;width:min(330px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 12px 36px rgba(0,0,0,.3)}
+/* side columns: a little wider where the window has room */
+:root{--cwl:360px;--cwr:370px}
+@media (min-width:1440px){:root{--cwl:380px;--cwr:390px}}
+/* Settings: a panel that slides in from the right edge over a dimmed page (like Tabler's offcanvas-end) */
+/* the panel and the dimmed page are always laid out, just invisible and off the edge, so opening only slides an already
+   drawn layer in (no stutter on the first frames); .show opens them */
+.opt.offc{position:fixed;top:0;right:0;bottom:0;left:auto;z-index:83;width:min(400px,100vw);height:100dvh;max-height:none;padding:0;border:0;border-left:1px solid var(--line);border-radius:0;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.35);
+  visibility:hidden;transform:translateX(100%);will-change:transform;transition:transform .25s ease-out,visibility 0s linear .25s}
+.opt.offc.show{visibility:visible;transform:none;transition:transform .25s ease-out}
+.och{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line)}
+.och h2{margin:0;font-size:1.1rem}
+.ocbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 20px 24px}
+.ocs{margin:4px 0 8px;flex-wrap:wrap;gap:8px}.ocs h3{margin:0;font-size:1rem}
+.ocbd{position:fixed;inset:0;z-index:82;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s ease-out,visibility 0s linear .25s}
+.ocbd.show{opacity:1;visibility:visible;transition:opacity .25s ease-out}
+@media (prefers-reduced-motion:reduce){.opt.offc,.opt.offc.show,.ocbd,.ocbd.show{transition:none}}
+/* Calculator in the top bar: just its icon (the bar is full on laptops); Close all is a small ✕ on its left, whose place is kept
+   while no calculator is open, so opening one doesn't move the header */
+.hbar #calcb>span{display:none}
+.calcx{display:inline-flex;align-items:center;justify-content:center;padding:6px 7px;color:var(--muted)}.calcx:hover{color:var(--text)}
+.calcx:not(.on){visibility:hidden}
+@media (max-width:1000px){.calcx:not(.on){display:none}}
 .ol{font-size:.85rem;color:var(--muted);margin:10px 0 6px}
 .sw{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
 .swb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;font-size:.8rem}
@@ -322,11 +346,16 @@ body.editing #colL,body.editing #colR{position:static;max-height:none;overflow:v
 .updbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--accent);color:var(--accent-text);padding:8px 14px;font-size:.9rem;position:sticky;top:0;z-index:70}.updbar[hidden]{display:none}.updbar .ua{display:flex;gap:8px}.updbar button{padding:4px 12px;font-size:.85rem}.updbar .primary{background:var(--card);color:var(--text);border-color:var(--card)}.updbar .ghost{color:var(--accent-text);border-color:currentColor;background:none}
 #updw .ol{margin-top:14px}
 .slot[hidden]{display:none!important}
-@media (min-width:860px){body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,1fr)}body.nL.nR:not(.editing) #colM{grid-column:1;grid-row:1}}
+@media (min-width:860px){body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,1fr)}body.nL.nR:not(.editing) #colM{grid-column:1;grid-row:1}body.nL.nR:not(.editing) #colL,body.nL.nR:not(.editing) #colR{display:none}}
 @media (min-width:1240px){
-body.nL:not(.editing) .cols{grid-template-columns:minmax(0,1fr) 370px}body.nL:not(.editing) #colL{display:none}body.nL:not(.editing) #colM{grid-column:1}body.nL:not(.editing) #colR{grid-column:2}
-body.nR:not(.editing) .cols{grid-template-columns:360px minmax(0,1fr)}body.nR:not(.editing) #colR{display:none}
-body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,900px);justify-content:center}body.nL.nR:not(.editing) #colM{grid-column:1}}
+body.nL:not(.editing) .cols{grid-template-columns:minmax(0,1fr) var(--cwr)}body.nL:not(.editing) #colL{display:none}body.nL:not(.editing) #colM{grid-column:1}body.nL:not(.editing) #colR{grid-column:2}
+body.nR:not(.editing) .cols{grid-template-columns:var(--cwl) minmax(0,1fr)}body.nR:not(.editing) #colR{display:none}
+/* no side column has anything to show (Simple view, or every side card hidden): the main column takes the page. The page keeps its width,
+   so the header stays exactly as it is in the full view */
+body.nL.nR:not(.editing) .cols{grid-template-columns:minmax(0,1fr)}body.nL.nR:not(.editing) #colM{grid-column:1}
+/* on wide screens that single column stops at a comfortable reading width and sits in the middle; the header keeps the full width */
+body.nL.nR:not(.editing) .cols{max-width:1200px;margin-left:auto;margin-right:auto}
+}
 .wir{padding:10px 0;border-bottom:1px solid var(--line)}.wir:last-of-type{border-bottom:0}
 .wir .wt{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.wir .wt span:last-child{color:var(--muted);white-space:nowrap}
 .wir input[type=range]{width:100%;margin:6px 0 2px;accent-color:var(--accent)}
@@ -497,10 +526,10 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
 <img src="app-icons/logo.webp" width="91" height="91" alt="Cent-aur logo">
 <div class="bnm"><h1 data-notr><span style="color:var(--accent)">Cent</span>-aur</h1>
 <p class="sub"><b style="color:var(--text)">Every cent counts.</b> Know where your money goes.</p></div>
-<div class="hbar"><div class="langdd" id="langdd"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<div class="hbar"><button type="button" class="ghost calcx" id="calcx" aria-label="Close all" title="Close all"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="ghost helpb" id="calcb" aria-label="Calculator" title="Calculator"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 19h.01M12 19h.01"/></svg><span>Calculator</span></button><div class="langdd" id="langdd"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="flag-en" viewBox="0 0 60 30" preserveAspectRatio="none"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></symbol>
 <symbol id="flag-el" viewBox="0 0 27 18" preserveAspectRatio="none"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0,3.6H27M0,10.8H27M5,14.4H27M10,7.2H27M0,0H27" stroke="#fff" stroke-width="2" transform="translate(0,0)"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M5,0V10M0,5H10" stroke="#fff" stroke-width="2"/></symbol>
-</defs></svg><button type="button" id="langb" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language"><svg class="flg" width="22" height="15" aria-hidden="true"><use href="#flag-en" id="langu"/></svg><span id="langn" data-notr>English</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langm" id="langm" role="listbox" aria-label="Language" hidden><li role="option" tabindex="-1" data-l="en" data-notr><svg class="flg" width="22" height="15" aria-hidden="true"><use href="#flag-en"/></svg><span>English</span></li><li role="option" tabindex="-1" data-l="el" data-notr><svg class="flg" width="22" height="15" aria-hidden="true"><use href="#flag-el"/></svg><span>Ελληνικά</span></li></ul></div><button type="button" class="ghost editr" id="editr" hidden>Reset layout</button><button type="button" class="ghost hmb" id="hmb" aria-expanded="false" aria-controls="hmw" aria-label="More" title="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="hmw" id="hmw"><button type="button" class="ghost editb" id="simpleb" aria-pressed="false" title="Switch between the full and the simplified view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg><span>Simple</span></button><button type="button" class="ghost editb" id="viewb" aria-expanded="false" aria-controls="viewp" title="Choose which cards to show"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.8"/><rect x="13.5" y="4" width="7.5" height="7" rx="1.8"/><rect x="13.5" y="13" width="7.5" height="7" rx="1.8"/></svg><span>Sections</span></button><button type="button" class="ghost editb" id="editb" aria-pressed="false" title="Edit layout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 00-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg><span>Edit</span></button>
+</defs></svg><button type="button" id="langb" class="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" title="Language"><svg class="flg" width="22" height="15" aria-hidden="true"><use href="#flag-en" id="langu"/></svg><span id="langn" data-notr>English</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="langm" id="langm" role="listbox" aria-label="Language" hidden><li role="option" tabindex="-1" data-l="en" data-notr><svg class="flg" width="22" height="15" aria-hidden="true"><use href="#flag-en"/></svg><span>English</span></li><li role="option" tabindex="-1" data-l="el" data-notr><svg class="flg" width="22" height="15" aria-hidden="true"><use href="#flag-el"/></svg><span>Ελληνικά</span></li></ul></div><button type="button" class="ghost editr" id="editr" aria-label="Reset layout" title="Reset layout" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg><span>Reset layout</span></button><button type="button" class="ghost hmb" id="hmb" aria-expanded="false" aria-controls="hmw" aria-label="More" title="More"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="hmw" id="hmw"><button type="button" class="ghost editb" id="simpleb" aria-pressed="false" title="Switch between the full and the simplified view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg><span>Simple</span></button><button type="button" class="ghost editb" id="viewb" aria-expanded="false" aria-controls="viewp" title="Choose which cards to show"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="1.8"/><rect x="13.5" y="4" width="7.5" height="7" rx="1.8"/><rect x="13.5" y="13" width="7.5" height="7" rx="1.8"/></svg><span>Sections</span></button><button type="button" class="ghost editb" id="editb" aria-pressed="false" title="Edit layout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 00-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg><span>Edit</span></button>
 <button type="button" class="ghost gear" id="gear" aria-label="Settings" aria-expanded="false" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button></div><button type="button" class="ghost helpb" id="helpb" aria-expanded="false" aria-label="Help" title="Help"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 015.6 1c0 1.9-2.8 2.4-2.8 4"/><path d="M12 17.6h.01"/></svg><span>Help</span></button><button type="button" class="ghost helpb" id="pfb" aria-expanded="false" aria-label="Profile" aria-haspopup="dialog" title="Profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></button></div>
 <div class="opt" id="viewp" hidden>
   <div class="head"><h2>Sections</h2><button type="button" class="ghost" id="viewx" aria-label="Close sections">✕</button></div>
@@ -516,8 +545,10 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
   <label class="oc"><input type="checkbox" data-view="bills"> Bills history</label>
   <label class="oc"><input type="checkbox" data-view="bycat"> By category</label>
 </div>
-<div class="opt" id="opt" hidden>
-  <div class="head"><h2>Settings</h2><button type="button" class="ghost" id="optx" aria-label="Close settings">✕</button></div>
+<div class="ocbd" id="optbd"></div>
+<div class="opt offc" id="opt" role="dialog" aria-modal="true" aria-labelledby="optt" tabindex="-1" inert aria-hidden="true">
+  <div class="och"><h2 id="optt">Settings</h2><button type="button" class="ghost" id="optx" aria-label="Close settings">✕</button></div>
+  <div class="ocbody">
   <div class="ol">Color theme</div>
   <div class="sw" id="sw"></div>
   <label class="inc"><span>Appearance</span><select id="mode"><option value="auto">Automatic (system)</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
@@ -531,6 +562,27 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
   <div class="ddf"><b>Data folder</b><code id="ddp" data-notr></code>
   <span class="ddb"><button type="button" class="ghost" id="ddc">Change…</button><button type="button" class="ghost" id="ddr">Use the standard folder</button></span></div>
   <p class="hint">Where this PC keeps your offline data and the app&rsquo;s settings. Changing it moves them there.</p>
+  </div>
+  <hr class="sep">
+  <div class="head ocs"><h3>Categories &amp; bills</h3><div class="hbtn"><button type="button" class="ghost" id="cadd" aria-controls="cmp">Edit / Add Categories</button> <button type="button" class="ghost" id="mrt">Merchants</button></div></div>
+  <div id="mrp" hidden>
+    <p class="hint" id="mrh"></p>
+    <input id="mrq" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Merchants" style="width:100%;box-sizing:border-box;margin-top:8px">
+    <div id="mrl"></div>
+    <div class="data" style="margin-top:10px"><button type="button" id="mrscan"></button></div>
+    <div class="mrs" id="mrs" hidden></div>
+    <input type="file" id="mrf" accept="image/*" hidden>
+  </div>
+  <div id="cmp" hidden>
+    <div id="cl"></div>
+    <div class="cf" id="cf" hidden>
+      <input id="cn" placeholder="Category name (e.g. Mobile phone 2)">
+      <input id="cg" placeholder="Group (optional): categories with the same group are combined in By category">
+      <div class="ip" id="ip"></div>
+      <label><input type="checkbox" id="cb"> This is a bill (lets you set a reminder when you add one)</label>
+      <div class="fa"><button type="button" class="primary" id="cs">Save category</button><button type="button" class="ghost" id="cx">Cancel</button></div>
+    </div>
+  </div>
   </div>
 </div>
 </div>
@@ -564,7 +616,7 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
     <li>Bills with changing amounts show the <b>previous payment</b>, so you can see if you pay more or less, and the <b>Bills history</b> lists them all.</li>
   </ul>
   <h3>5. Your own categories</h3>
-  <p>Use <b>Edit / Add Categories</b> in <b>Categories &amp; bills</b> on the right to add, rename or remove categories, pick an icon, mark it as a bill, and put it in a group (same group = one line in By category).</p>
+  <p>Use <b>Edit / Add Categories</b> in <b>Settings &rarr; Categories &amp; bills</b> (the gear) to add, rename or remove categories, pick an icon, mark it as a bill, and put it in a group (same group = one line in By category).</p>
   <h3>Savings goals</h3>
   <p>In <b>Savings goals</b> add something you are saving for, with a target amount and, if you like, a month to reach it. The card shows your progress and how much to put aside each month. Use <b>Add</b> and <b>Take out</b> to update the amount saved. Goals are a separate tracker: they do not change your Savings figures.</p>
   <h3>Simple view and Freelancer</h3>
@@ -576,8 +628,8 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
   <h3>6. Handy extras</h3>
   <ul>
     <li><b>Edit</b> (pencil, top right): unlocks the page so you can rearrange it. Drag a card by its green bar, or use the ▲ ▼ ◀ ▶ buttons, to place it in the left, middle or right column. Press <b>Done</b> to lock it again; <b>Reset layout</b> restores the original.</li>
-    <li><b>Calculator</b> button: opens a floating calculator. Press it again for another one, or use <b>Close all</b>.</li>
-    <li><b>Settings</b> (the gear): colour themes and light/dark appearance.</li>
+    <li><b>Calculator</b> (top right): opens a floating calculator. Press it again for another one, or use <b>Close all</b>.</li>
+    <li><b>Settings</b> (the gear): colour themes, light/dark appearance, and your categories and merchants.</li>
   </ul>
   <h3>Spending by month</h3>
   <p>The <b>Spending by month</b> card shows a year at a glance: a line (or <b>Bars</b>) for what you spent each month and a dashed line for your budget. Months over budget turn red; future months are lighter because they only include your recurring expenses. Point at or tap a month to see the total, the difference from the month before and the biggest categories. Use &#9664; &#9654; to change the year, or <b>Show as table</b> for the numbers.</p>
@@ -587,7 +639,7 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
   <p>Drag the slider next to a recurring expense or bill to see how much you would save per month and per year. Nothing changes until you press <b>Apply</b> (you can undo it). If you add an expense that looks the same as one you already have, Cent-aur asks before adding it.</p>
   <h3>Your data</h3>
   <p>Your budget and salary, backups and your account (password, signing out, managing users) are under <b>Profile</b>, at the top right.</p>
-  <p><b>Merchants.</b> While you type a name, Cent-aur suggests names you used before and well-known merchants (Greek or English spelling, capitals and accents do not matter) and pre-selects the category. Pick a category yourself and it is kept, and remembered for that name next time. Under <b>Categories &amp; bills &rarr; Merchants</b> you can add your own logo for a merchant (any image, it is resized for you); without a logo the category icon is shown, and the expense still counts in its category. <b>Categorize existing expenses</b> suggests categories for entries filed under &ldquo;Other&rdquo;.</p>
+  <p><b>Merchants.</b> While you type a name, Cent-aur suggests names you used before and well-known merchants (Greek or English spelling, capitals and accents do not matter) and pre-selects the category. Pick a category yourself and it is kept, and remembered for that name next time. Under <b>Settings &rarr; Categories &amp; bills &rarr; Merchants</b> you can add your own logo for a merchant (any image, it is resized for you); without a logo the category icon is shown, and the expense still counts in its category. <b>Categorize existing expenses</b> suggests categories for entries filed under &ldquo;Other&rdquo;.</p>
   <p>Everything is saved automatically to your account on the server, so after signing in you see the same data on your phone and your computer. Each person in the family has their own account and their own data.</p>
   <p><b>Export backup</b> saves your data to a file. <b>Merge backup</b> adds only what is missing from such a file and keeps what you already have (deletions are not carried over). <b>Import backup</b> replaces everything with the file.</p>
 </div>
@@ -618,20 +670,20 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
     <li>Οι λογαριασμοί με μεταβαλλόμενα ποσά δείχνουν την <b>προηγούμενη πληρωμή</b>, ώστε να βλέπετε αν πληρώνετε περισσότερα ή λιγότερα, και το <b>Ιστορικό λογαριασμών</b> τους απαριθμεί όλους.</li>
   </ul>
   <h3>5. Οι δικές σας κατηγορίες</h3>
-  <p>Πατήστε <b>Επεξεργασία / Προσθήκη κατηγοριών</b> στο <b>Κατηγορίες &amp; λογαριασμοί</b> στα δεξιά για να προσθέσετε, να μετονομάσετε ή να αφαιρέσετε κατηγορίες, να διαλέξετε εικονίδιο, να τις ορίσετε ως λογαριασμό και να τις βάλετε σε ομάδα (ίδια ομάδα = μία γραμμή στο Ανά κατηγορία).</p>
+  <p>Πατήστε <b>Επεξεργασία / Προσθήκη κατηγοριών</b> στις <b>Ρυθμίσεις &rarr; Κατηγορίες &amp; λογαριασμοί</b> (το γρανάζι) για να προσθέσετε, να μετονομάσετε ή να αφαιρέσετε κατηγορίες, να διαλέξετε εικονίδιο, να τις ορίσετε ως λογαριασμό και να τις βάλετε σε ομάδα (ίδια ομάδα = μία γραμμή στο Ανά κατηγορία).</p>
   <h3>Στόχοι αποταμίευσης</h3>
   <p>Στους <b>Στόχους αποταμίευσης</b> προσθέστε κάτι για το οποίο αποταμιεύετε, με ποσό-στόχο και, αν θέλετε, έναν μήνα για να τον πετύχετε. Η κάρτα δείχνει την πρόοδό σας και πόσα να βάζετε στην άκρη κάθε μήνα. Χρησιμοποιήστε τα <b>Προσθήκη</b> και <b>Ανάληψη</b> για να ενημερώσετε το ποσό που έχετε αποταμιεύσει. Οι στόχοι είναι ξεχωριστός πίνακας: δεν αλλάζουν τα ποσά των Αποταμιεύσεών σας.</p>
   <h3>Απλή προβολή και Ελεύθερος επαγγελματίας</h3>
   <ul>
-    <li>Το <b>Απλή</b> (πάνω δεξιά) κρύβει τα προχωρημένα μέρη &mdash; μισθό και αποταμιεύσεις, έκτακτα έσοδα, ιστορικό λογαριασμών, ανά κατηγορία &mdash; και κρατά μόνο τον μηνιαίο προϋπολογισμό και τα έξοδα. Πατήστε <b>Πλήρης προβολή</b> για να τα επαναφέρετε.</li>
+    <li>Το <b>Απλή</b> (πάνω δεξιά) κρύβει τα προχωρημένα μέρη &mdash; μισθό και αποταμιεύσεις, έκτακτα έσοδα, ιστορικό λογαριασμών, ανά κατηγορία &mdash; και κρατά μόνο τον μηνιαίο προϋπολογισμό και τα έξοδα. Πατήστε <b>Πλήρης</b> για να τα επαναφέρετε.</li>
     <li>Ενεργοποιήστε το <b>Είμαι ελεύθερος επαγγελματίας</b> στις Ρυθμίσεις (το γρανάζι) για να εμφανιστεί η καρτέλα <b>Ελεύθερος επαγγελματίας</b>. Είναι ένα ξεχωριστό βιβλίο για τη δουλειά σας: προσθέστε <b>έσοδα</b> (σημειώστε ένα τιμολόγιο ως εκκρεμές μέχρι να εισπραχθεί) και <b>έξοδα</b> και δείτε το κέρδος και μια προαιρετική παρακράτηση φόρου. Έχει επίσης αριθμομηχανή <b>Φόρος επιτηδεύματος</b> που εκτιμά τον φόρο εισοδήματος, τον ΕΦΚΑ και το τέλος. Δεν αλλάζει ποτέ την καρτέλα Προσωπικά.</li>
     <li>Τσεκάρετε το <b>Χρεώνω ΦΠΑ</b> στην κάρτα <b>ΦΠΑ</b> για να καταχωρείτε κάθε ποσό <b>πριν ή μετά το ΦΠΑ</b> και να διαλέγετε τον συντελεστή. Τα έσοδα και τα έξοδα καταγράφονται τότε χωρίς ΦΠΑ και η κάρτα δείχνει το ΦΠΑ που οφείλετε για τον μήνα ή το τρίμηνο (δική σας επιλογή) και πότε να το πληρώσετε. Προσθέστε <b>Πελάτη</b> στα έσοδα για να φτιάξετε τη λίστα <b>Πελάτες</b> και χρησιμοποιήστε τη <b>Μηνιαία αναφορά</b> για να εκτυπώσετε, να αντιγράψετε ή να κατεβάσετε τη σύνοψη ενός μήνα για τον λογιστή σας.</li>
   </ul>
   <h3>6. Χρήσιμα έξτρα</h3>
   <ul>
     <li><b>Επεξεργασία</b> (μολύβι, πάνω δεξιά): ξεκλειδώνει τη σελίδα ώστε να την αναδιατάξετε. Σύρετε μια κάρτα από την πράσινη μπάρα της ή χρησιμοποιήστε τα κουμπιά ▲ ▼ ◀ ▶ για να την τοποθετήσετε στην αριστερή, τη μεσαία ή τη δεξιά στήλη. Πατήστε <b>Τέλος</b> για να την κλειδώσετε ξανά· η <b>Επαναφορά διάταξης</b> επαναφέρει την αρχική.</li>
-    <li>Το κουμπί <b>Αριθμομηχανή</b>: ανοίγει μια αριθμομηχανή που επιπλέει. Πατήστε το ξανά για μια ακόμη ή χρησιμοποιήστε το <b>Κλείσιμο όλων</b>.</li>
-    <li><b>Γρανάζι</b> (Ρυθμίσεις): χρωματικά θέματα και φωτεινή/σκούρα εμφάνιση.</li>
+    <li>Η <b>Αριθμομηχανή</b> (πάνω δεξιά): ανοίγει μια αριθμομηχανή που επιπλέει. Πατήστε το ξανά για μια ακόμη ή χρησιμοποιήστε το <b>Κλείσιμο όλων</b>.</li>
+    <li><b>Γρανάζι</b> (Ρυθμίσεις): χρωματικά θέματα, φωτεινή/σκούρα εμφάνιση, και οι κατηγορίες και τα καταστήματά σας.</li>
     <li><b>Γλώσσα</b> (η σημαία, πάνω δεξιά): εναλλαγή μεταξύ English και Ελληνικά.</li>
   </ul>
   <h3>Έξοδα ανά μήνα</h3>
@@ -642,7 +694,7 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
   <p>Σύρετε το ρυθμιστικό δίπλα σε ένα επαναλαμβανόμενο έξοδο ή λογαριασμό για να δείτε πόσα θα εξοικονομούσατε τον μήνα και τον χρόνο. Τίποτα δεν αλλάζει μέχρι να πατήσετε <b>Εφαρμογή</b> (μπορείτε να την αναιρέσετε). Αν προσθέσετε έξοδο που μοιάζει με ένα που έχετε ήδη, το Cent-aur ρωτά πριν το προσθέσει.</p>
   <h3>Τα δεδομένα σας</h3>
   <p>Ο προϋπολογισμός και ο μισθός σας, τα αντίγραφα ασφαλείας και ο λογαριασμός σας (κωδικός, αποσύνδεση, διαχείριση χρηστών) βρίσκονται στο <b>Προφίλ</b>, πάνω δεξιά.</p>
-  <p><b>Καταστήματα.</b> Καθώς πληκτρολογείτε ένα όνομα, το Cent-aur προτείνει ονόματα που έχετε ξαναχρησιμοποιήσει και γνωστά καταστήματα (ελληνικά ή αγγλικά, δεν παίζουν ρόλο τα κεφαλαία και οι τόνοι) και επιλέγει την κατηγορία. Αν διαλέξετε εσείς κατηγορία, διατηρείται και θυμάται για αυτό το όνομα. Στο <b>Κατηγορίες &amp; λογαριασμοί &rarr; Καταστήματα</b> μπορείτε να προσθέσετε δικό σας λογότυπο (οποιαδήποτε εικόνα, αλλάζει μέγεθος αυτόματα)· χωρίς λογότυπο φαίνεται το εικονίδιο της κατηγορίας και το έξοδο μετράει κανονικά στην κατηγορία του. Το <b>Κατηγοριοποίηση υπαρχόντων εξόδων</b> προτείνει κατηγορίες για εγγραφές στην κατηγορία «Other».</p>
+  <p><b>Καταστήματα.</b> Καθώς πληκτρολογείτε ένα όνομα, το Cent-aur προτείνει ονόματα που έχετε ξαναχρησιμοποιήσει και γνωστά καταστήματα (ελληνικά ή αγγλικά, δεν παίζουν ρόλο τα κεφαλαία και οι τόνοι) και επιλέγει την κατηγορία. Αν διαλέξετε εσείς κατηγορία, διατηρείται και θυμάται για αυτό το όνομα. Στις <b>Ρυθμίσεις &rarr; Κατηγορίες &amp; λογαριασμοί &rarr; Καταστήματα</b> μπορείτε να προσθέσετε δικό σας λογότυπο (οποιαδήποτε εικόνα, αλλάζει μέγεθος αυτόματα)· χωρίς λογότυπο φαίνεται το εικονίδιο της κατηγορίας και το έξοδο μετράει κανονικά στην κατηγορία του. Το <b>Κατηγοριοποίηση υπαρχόντων εξόδων</b> προτείνει κατηγορίες για εγγραφές στην κατηγορία «Other».</p>
   <p>Όλα αποθηκεύονται αυτόματα στον λογαριασμό σας στον διακομιστή, οπότε μετά τη σύνδεση βλέπετε τα ίδια δεδομένα στο κινητό και στον υπολογιστή σας. Κάθε μέλος της οικογένειας έχει δικό του λογαριασμό και δικά του δεδομένα.</p>
   <p>Η <b>Εξαγωγή αντιγράφου</b> αποθηκεύει τα δεδομένα σας σε αρχείο. Η <b>Συγχώνευση αντιγράφου</b> προσθέτει μόνο ό,τι λείπει από ένα τέτοιο αρχείο και κρατά ό,τι έχετε ήδη (οι διαγραφές δεν μεταφέρονται). Η <b>Εισαγωγή αντιγράφου</b> αντικαθιστά τα πάντα με το αρχείο.</p>
 </div>
@@ -812,30 +864,6 @@ html:has(#fmm.lock:not([hidden])) main{visibility:hidden}html:has(#fmm.lock:not(
 </div>
 </div>
 <div class="col" id="colR">
-<div class="slot" data-card="side"><div class="ctl" hidden><b>Categories &amp; bills</b><span class="cb"><button type="button" data-mv="u" aria-label="Move up">▲</button><button type="button" data-mv="d" aria-label="Move down">▼</button><button type="button" data-mv="l" aria-label="Move left">◀</button><button type="button" data-mv="r" aria-label="Move right">▶</button></span></div>
-<div class="card side">
-  <div class="head"><h2>Categories &amp; bills</h2><div class="hbtn"><button type="button" class="ghost" id="cadd" aria-controls="cmp">Edit / Add Categories</button> <button type="button" class="ghost" id="mrt">Merchants</button></div></div>
-  <div id="mrp" hidden>
-    <p class="hint" id="mrh"></p>
-    <input id="mrq" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-label="Merchants" style="width:100%;box-sizing:border-box;margin-top:8px">
-    <div id="mrl"></div>
-    <div class="data" style="margin-top:10px"><button type="button" id="mrscan"></button></div>
-    <div class="mrs" id="mrs" hidden></div>
-    <input type="file" id="mrf" accept="image/*" hidden>
-  </div>
-  <div id="cmp" hidden>
-    <div id="cl"></div>
-    <div class="cf" id="cf" hidden>
-      <input id="cn" placeholder="Category name (e.g. Mobile phone 2)">
-      <input id="cg" placeholder="Group (optional): categories with the same group are combined in By category">
-      <div class="ip" id="ip"></div>
-      <label><input type="checkbox" id="cb"> This is a bill (lets you set a reminder when you add one)</label>
-      <div class="fa"><button type="button" class="primary" id="cs">Save category</button><button type="button" class="ghost" id="cx">Cancel</button></div>
-    </div>
-  </div>
-  <div class="calcbar"><button type="button" id="calcb"><span class="ib" style="--c:#2fa39b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 19h.01M12 19h.01"/></svg></span>Calculator</button><button type="button" class="ghost" id="calcx" hidden>Close all</button></div>
-</div>
-</div>
 <div class="slot" data-card="insights"><div class="ctl" hidden><b>Insights</b><span class="cb"><button type="button" data-mv="u" aria-label="Move up">▲</button><button type="button" data-mv="d" aria-label="Move down">▼</button><button type="button" data-mv="l" aria-label="Move left">◀</button><button type="button" data-mv="r" aria-label="Move right">▶</button></span></div>
 <div class="card ins">
   <div class="head"><h2><span class="ib" style="--c:#e3a600"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg></span><span>Insights</span></h2></div>

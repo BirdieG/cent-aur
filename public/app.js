@@ -286,7 +286,7 @@ var VIEWS=["insights","goals","trend","whatif","savings","extra","bills","bycat"
 // cards hidden until ticked in View; state.show keeps only choices that differ from this
 var HIDEDEF=["goals","trend","whatif"];
 function shown(k){var v=(state.show||{})[k];return v===undefined?HIDEDEF.indexOf(k)<0:v}
-var DEF_LAYOUT={L:["savings","goals","extra"],M:["totals","add","expenses","bills","bycat","trend"],R:["side","insights","whatif"]},CARDS=["totals","savings","goals","extra","add","side","insights","expenses","bills","bycat","trend","whatif"];
+var DEF_LAYOUT={L:["savings","goals","extra"],M:["totals","add","expenses","bills","bycat","trend"],R:["insights","whatif"]},CARDS=["totals","savings","goals","extra","add","insights","expenses","bills","bycat","trend","whatif"];
 function normFl(l){var seen={},out={L:[],A:[],B:[]};
   if(l&&typeof l==="object")["L","A","B"].forEach(function(c){(Array.isArray(l[c])?l[c]:[]).forEach(function(id){if(FLC.indexOf(id)>=0&&!seen[id]){seen[id]=1;out[c].push(id)}})});
   ["L","A","B"].forEach(function(c){DEF_FL[c].forEach(function(id){if(!seen[id]){seen[id]=1;out[c].push(id)}})});return out}
@@ -830,32 +830,39 @@ function buildSw(){$("sw").innerHTML=Object.keys(PAL).map(function(k){var p=PAL[
 function syncOpts(){
   var b=$("sw").querySelectorAll(".swb");for(var i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].dataset.p===state.theme.pal);
   $("mode").value=state.theme.mode;mrLabels()}
-$("gear").addEventListener("click",function(e){e.stopPropagation();var o=$("opt");o.hidden=!o.hidden;this.setAttribute("aria-expanded",String(!o.hidden))});
-function helpOpen(v){$("hov").hidden=!v;if(v){$("opt").hidden=true;$("gear").setAttribute("aria-expanded","false");$("hpx").focus()}else $("helpb").focus()}
+// Settings: a panel from the right edge over a dimmed page; the ✕, a click on the dimmed page or Esc closes it
+function optIs(){return $("opt").classList.contains("show")}
+function optOpen(v){var o=$("opt"),was=optIs();o.classList.toggle("show",v);$("optbd").classList.toggle("show",v);o.inert=!v;o.setAttribute("aria-hidden",String(!v));$("gear").setAttribute("aria-expanded",String(v));
+  if(v&&!was)o.focus();else if(!v&&was&&(!document.activeElement||document.activeElement===document.body||o.contains(document.activeElement)))$("gear").focus()}
+$("gear").addEventListener("click",function(e){e.stopPropagation();optOpen(!optIs())});
+$("optbd").addEventListener("click",function(){optOpen(false)});
+// Help is as wide as the page's main column
+function helpFit(){var hp=$("hov").querySelector(".hp"),m=$("colM").offsetWidth||($("flA")&&$("flA").offsetWidth)||0;hp.style.width=m>=560?"min("+m+"px,100%)":""}
+window.addEventListener("resize",function(){if(!$("hov").hidden)helpFit()});
+function helpOpen(v){$("hov").hidden=!v;if(v){helpFit();optOpen(false);$("hpx").focus()}else $("helpb").focus()}
 $("helpb").addEventListener("click",function(e){e.stopPropagation();helpOpen(true)});
 $("hpx").addEventListener("click",function(){helpOpen(false)});
 // Help and Profile can be closed from several places; their buttons follow whether they are open
 [["hov","helpb"],["pfov","pfb"],["ddm","ddb"]].forEach(function(p){new MutationObserver(function(){$(p[1]).setAttribute("aria-expanded",String(!$(p[0]).hidden))}).observe($(p[0]),{attributes:true,attributeFilter:["hidden"]})});
 $("hov").addEventListener("click",function(e){if(e.target===this)helpOpen(false)});
 // Profile: backups and the account, in a window like Help
-function profileOpen(v){$("pfov").hidden=!v;if(v){$("opt").hidden=true;$("gear").setAttribute("aria-expanded","false");$("pfx").focus()}else $("pfb").focus()}
+function profileOpen(v){$("pfov").hidden=!v;if(v){optOpen(false);$("pfx").focus()}else $("pfb").focus()}
 $("pfb").addEventListener("click",function(e){e.stopPropagation();profileOpen(true)});
 $("pfx").addEventListener("click",function(){profileOpen(false)});
 $("pfov").addEventListener("click",function(e){if(e.target===this)profileOpen(false)});
 // a dialog opened from the profile (manage users, a question) closes first
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("pfov").hidden&&!document.querySelector(".dlgo:not([hidden])"))profileOpen(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("hov").hidden)helpOpen(false)});
-$("optx").addEventListener("click",function(){$("opt").hidden=true;$("gear").setAttribute("aria-expanded","false")});
-// an open Settings or View panel moves down only the card columns it would cover, so nothing sits under it
-function optPush(){var o=$("opt").hidden?$("viewp"):$("opt"),cs=document.querySelectorAll("#cols>.col,#flcols>.col");
+$("optx").addEventListener("click",function(){optOpen(false)});
+// an open Sections panel moves down only the card columns it would cover, so nothing sits under it
+function optPush(){var o=$("viewp"),cs=document.querySelectorAll("#cols>.col,#flcols>.col");
   cs.forEach(function(c){c.style.marginTop=""});if(o.hidden)return;
   var r=o.getBoundingClientRect();
   cs.forEach(function(c){if(!c.offsetParent)return;var b=c.getBoundingClientRect();if(b.height&&b.left<r.right&&b.right>r.left&&b.top<r.bottom+40)c.style.marginTop=Math.ceil(r.bottom+40-b.top)+"px"})}
-["opt","viewp"].forEach(function(id){new MutationObserver(optPush).observe($(id),{attributes:true,attributeFilter:["hidden"]});
+["viewp"].forEach(function(id){new MutationObserver(optPush).observe($(id),{attributes:true,attributeFilter:["hidden"]});
   if(window.ResizeObserver)new ResizeObserver(function(){if(!$(id).hidden)optPush()}).observe($(id))});
 window.addEventListener("resize",optPush);
-document.addEventListener("click",function(e){if(!$("opt").hidden&&!e.target.closest("#opt")&&!e.target.closest("#gear")){$("opt").hidden=true;$("gear").setAttribute("aria-expanded","false")}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("opt").hidden){$("opt").hidden=true;$("gear").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&optIs()&&!document.querySelector(".dlgo:not([hidden])"))optOpen(false)});
 $("sw").addEventListener("click",function(e){var b=e.target.closest(".swb");if(!b)return;state.theme.pal=b.dataset.p;applyTheme();syncOpts();save()});
 $("mode").addEventListener("change",function(){state.theme.mode=this.value;applyTheme();save()});
 try{var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",function(){if(state.theme.mode==="auto")applyTheme()})}catch(e){}
@@ -885,7 +892,7 @@ function cpress(s,k){
 //#endcalc
 var calcs=[],zc=60,ccount=0;
 var KEYS=[["C","C"],["⌫","B"],["%","%"],["÷","/"],["7","7"],["8","8"],["9","9"],["×","*"],["4","4"],["5","5"],["6","6"],["−","-"],["1","1"],["2","2"],["3","3"],["+","+"],["±","N"],["0","0"],[".","."],["=","="]];
-function closeCalc(c){var i=calcs.indexOf(c);if(i>=0)calcs.splice(i,1);if(c.el.parentNode)c.el.parentNode.removeChild(c.el);$("calcx").hidden=!calcs.length}
+function closeCalc(c){var i=calcs.indexOf(c);if(i>=0)calcs.splice(i,1);if(c.el.parentNode)c.el.parentNode.removeChild(c.el);calcX()}
 function openCalc(){
   var el=document.createElement("div"),k=ccount++%8,c={el:el,s:cnew()};
   el.className="calc";el.tabIndex=0;el.setAttribute("role","dialog");el.setAttribute("aria-label","Calculator");
@@ -908,7 +915,7 @@ function openCalc(){
   hd.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;drag=true;dx=e.clientX-el.offsetLeft;dy=e.clientY-el.offsetTop;try{hd.setPointerCapture(e.pointerId)}catch(x){}});
   hd.addEventListener("pointermove",function(e){if(!drag)return;el.style.left=Math.max(0,Math.min((window.innerWidth||800)-60,e.clientX-dx))+"px";el.style.top=Math.max(0,Math.min((window.innerHeight||600)-40,e.clientY-dy))+"px"});
   hd.addEventListener("pointerup",function(){drag=false});
-  document.body.appendChild(el);calcs.push(c);$("calcx").hidden=false;show();el.focus()}
+  document.body.appendChild(el);calcs.push(c);calcX();show();el.focus()}
 var flYear=null,flType="in",flEdit=null;
 var FL_IN=["Client work","Retainer","Product sales","Other income"],FL_OUT=["Software & tools","Equipment","Travel","Marketing","Office & coworking","Taxes & fees","Other expense"];
 var UPI='<path d="M12 19V5M6 11l6-6 6 6"/>',DNI='<path d="M12 5v14M6 13l6 6 6-6"/>';
@@ -969,7 +976,7 @@ if(document.querySelector){["savings","extra","insights","goals","trend"].forEac
   [["fcd","fcd"],["xs","xs"]].forEach(function(p){var fd=$(p[0]);if(fd&&fd.addEventListener)fd.addEventListener("toggle",function(){var c=state.collapsed=state.collapsed||{};if(fd.open===!c[p[1]])return;c[p[1]]=!fd.open;save()})})}
 function applyFull(){if(document.body&&document.body.classList)document.body.classList.toggle("fulllists",!!state.fullLists);if($("fulll"))$("fulll").checked=!!state.fullLists}
 $("fulll").addEventListener("change",function(){state.fullLists=this.checked;applyFull();save()});
-function applySimple(){if(document.body&&document.body.classList)document.body.classList.toggle("simple",!!state.simple);$("simpleb").setAttribute("aria-pressed",String(!!state.simple));$("simpleb").querySelector("span").textContent=state.simple?"Full view":"Simple"}
+function applySimple(){if(document.body&&document.body.classList)document.body.classList.toggle("simple",!!state.simple);$("simpleb").setAttribute("aria-pressed",String(!!state.simple));$("simpleb").querySelector("span").textContent=state.simple?"Full view":"Simple";if($("colL"))applyView()}
 function applyLayout(){if(!document.querySelector)return;var l=normLayout(state.layout);
   ["L","M","R"].forEach(function(c){var col=$("col"+c);l[c].forEach(function(id){var s=document.querySelector('.slot[data-card="'+id+'"]');if(s)col.appendChild(s)})});syncCtl()}
 function applyFlLayout(){if(!document.querySelector)return;var l=normFl(state.flLayout);
@@ -1078,6 +1085,9 @@ $("mbl").addEventListener("change",function(e){var k=e.target.getAttribute("data
   if(v===""||!(parseFloat(v)>=0)||Math.abs(n-(+state.income||0))<0.005)delete state.budgets[k];else state.budgets[k]=Math.max(0,n);save();render()});
 Array.prototype.forEach.call(document.querySelectorAll(".ordsel"),function(o){o.addEventListener("change",function(){state.order=this.value==="old"?"old":"new";save();render()})});
 $("calcb").addEventListener("click",openCalc);
+// Close all, left of the Calculator button: seen only while a calculator is open (its place is kept, so the header doesn't move)
+function calcX(){var x=$("calcx"),on=calcs.length>0;x.classList.toggle("on",on);x.tabIndex=on?0:-1;x.setAttribute("aria-hidden",String(!on))}
+calcX();
 $("calcx").addEventListener("click",function(){calcs.slice().forEach(closeCalc)});
 // buttons in the cards that open a panel, form, menu or window stay highlighted while it is open
 var OPENB=[["cadd",function(){return !$("cmp").hidden}],
@@ -1096,7 +1106,7 @@ function plu(n,a,b){return +n===1?a:b}
 var A="(\\S+[ \\u00a0]-?[\\d.,]+)";
 var DICT={"Data folder":"Φάκελος δεδομένων","Change…":"Αλλαγή…","Use the standard folder":"Χρήση του βασικού φακέλου","Where this PC keeps your offline data and the app’s settings. Changing it moves them there.":"Πού κρατά αυτός ο υπολογιστής τα δεδομένα εκτός σύνδεσης και τις ρυθμίσεις της εφαρμογής. Αν τον αλλάξετε, μεταφέρονται εκεί.","Enter the full path of a folder, for example D:\\Cent-aur":"Βάλτε την πλήρη διαδρομή ενός φακέλου, για παράδειγμα D:\\Cent-aur","Cent-aur cannot save files in that folder.":"Το Cent-aur δεν μπορεί να αποθηκεύσει αρχεία σε αυτόν τον φάκελο.","Your data could not be moved there. Nothing was changed.":"Δεν ήταν δυνατή η μεταφορά των δεδομένων σας εκεί. Τίποτα δεν άλλαξε.","The server could not be reached. Check the address and your connection.": "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη διεύθυνση και τη σύνδεσή σας.", "That address answered, but it is not a Cent-aur server.": "Αυτή η διεύθυνση απάντησε, αλλά δεν είναι διακομιστής Cent-aur.", "Enter the server address, for example https://cent-aur.example.com": "Βάλτε τη διεύθυνση του διακομιστή, για παράδειγμα https://cent-aur.example.com", "This is not available while working offline.": "Αυτό δεν είναι διαθέσιμο όταν δουλεύετε εκτός σύνδεσης.", "Could not change the start-with-Windows setting.": "Δεν ήταν δυνατή η αλλαγή της εκκίνησης με τα Windows.", "Start with Windows": "Εκκίνηση με τα Windows", "Opens Cent-aur when you sign in to Windows.": "Ανοίγει το Cent-aur όταν συνδέεστε στα Windows.","Choose a password that is harder to guess.":"Επιλέξτε έναν κωδικό που μαντεύεται πιο δύσκολα.","Your data is too large to save.":"Τα δεδομένα σας είναι πολύ μεγάλα για να αποθηκευτούν.",
 "Wrong user name or password.":"Λάθος όνομα χρήστη ή κωδικός.","Too many wrong tries. Wait 10 minutes and try again.":"Πάρα πολλές λάθος προσπάθειες. Περιμένετε 10 λεπτά και δοκιμάστε ξανά.","Please sign in.":"Παρακαλώ συνδεθείτε.","The current password is not right.":"Ο τρέχων κωδικός δεν είναι σωστός.","The password must be at least 8 characters.":"Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.","The password is too long.":"Ο κωδικός είναι πολύ μεγάλος.","That user name is already taken.":"Αυτό το όνομα χρήστη χρησιμοποιείται ήδη.","The user name must be 2-40 letters, numbers or . _ - @":"Το όνομα χρήστη πρέπει να έχει 2-40 γράμματα, αριθμούς ή . _ - @","There must always be one active administrator.":"Πρέπει να υπάρχει πάντα ένας ενεργός διαχειριστής.","You can't delete your own account while signed in.":"Δεν μπορείτε να διαγράψετε τον λογαριασμό σας ενώ είστε συνδεδεμένοι.","Only the administrator can do that.":"Μόνο ο διαχειριστής μπορεί να το κάνει αυτό.","No such user.":"Δεν υπάρχει τέτοιος χρήστης.","Enter your user name and password.":"Βάλτε όνομα χρήστη και κωδικό.","Something went wrong on the server.":"Κάτι πήγε στραβά στον διακομιστή.","Blocked: wrong origin.":"Αποκλείστηκε: λάθος προέλευση.","Blocked: missing header.":"Αποκλείστηκε: λείπει απαραίτητη κεφαλίδα.","Please choose a new password first.":"Επιλέξτε πρώτα νέο κωδικό.","Not found.":"Δεν βρέθηκε.","Not allowed.":"Δεν επιτρέπεται.","Bad request.":"Μη έγκυρο αίτημα.","Your data was changed on another device.":"Τα δεδομένα σας άλλαξαν σε άλλη συσκευή.","The cent-aur-data folder is from the older version of Cent-aur. Delete that folder and open the site again.":"Ο φάκελος cent-aur-data είναι από την παλαιότερη έκδοση του Cent-aur. Διαγράψτε τον και ανοίξτε ξανά τον ιστότοπο.","That folder already has Cent-aur data.":"Αυτός ο φάκελος έχει ήδη δεδομένα Cent-aur.","Something went wrong on this PC.":"Κάτι πήγε στραβά σε αυτόν τον υπολογιστή.",
-"Reset layout":"Επαναφορά διάταξης","Simple":"Απλή","Full view":"Πλήρης προβολή","Edit":"Επεξεργασία","Done":"Τέλος","Help":"Βοήθεια","More":"Περισσότερα","Options":"Ρυθμίσεις","Settings":"Ρυθμίσεις","Profile":"Προφίλ","Close profile":"Κλείσιμο προφίλ","Language":"Γλώσσα",
+"Reset layout":"Επαναφορά διάταξης","Simple":"Απλή","Full view":"Πλήρης","Edit":"Επεξεργασία","Done":"Τέλος","Help":"Βοήθεια","More":"Περισσότερα","Options":"Ρυθμίσεις","Settings":"Ρυθμίσεις","Profile":"Προφίλ","Close profile":"Κλείσιμο προφίλ","Language":"Γλώσσα",
 "Switch between the full and the simplified view":"Εναλλαγή μεταξύ πλήρους και απλής προβολής","Edit layout":"Επεξεργασία διάταξης",
 "Close options":"Κλείσιμο ρυθμίσεων","Close settings":"Κλείσιμο ρυθμίσεων","Close help":"Κλείσιμο βοήθειας","Close calculator":"Κλείσιμο αριθμομηχανής",
 "Move up":"Μετακίνηση πάνω","Move down":"Μετακίνηση κάτω","Move left":"Μετακίνηση αριστερά","Move right":"Μετακίνηση δεξιά",
@@ -2156,7 +2166,9 @@ function trMark(){var ls=document.querySelectorAll("#trapx .apexcharts-xaxis-lab
 // year, so the card (and the page under it) doesn't grow and shrink while the mouse moves over the chart
 function trFit(){var el=$("trd");if(!el||trSel==null)return;var Y=Math.floor(trSel/12),mx=0;el.style.minHeight="";
   for(var m=0;m<12;m++){trDetail(Y*12+m);mx=Math.max(mx,Math.ceil(el.getBoundingClientRect().height))}el.style.minHeight=mx?mx+"px":"";trDetail(trSel)}
-window.addEventListener("resize",function(){clearTimeout(trFit.t);trFit.t=setTimeout(trFit,150)});
+// measured again whenever the card's width changes: a resized window, a column shown or hidden, the card unfolded or shown
+function onWidth(el,fn){if(!el||!window.ResizeObserver)return;var w=-1;new ResizeObserver(function(){var n=el.clientWidth;if(n!==w){w=n;if(n)fn()}}).observe(el)}
+onWidth($("trc"),trFit);
 function trPick(i){var Y=trYear();if(Math.floor(i/12)!==Y)return;trSel=i;trMark();trDetail(i)}
 function renderTrend(){
   var box=$("trc");if(!box||state.simple)return;var sl=box.closest(".slot");if(sl&&sl.hidden){if(trChart){trChart.destroy();trChart=null}trKey="";return}
@@ -2230,11 +2242,12 @@ document.addEventListener("keydown",function(e){if(!e.target.closest||!e.target.
 /* ===== View (optional cards) + What if ===== */
 function applyView(){if(!document.querySelector)return;var sh=state.show||{};
   VIEWS.forEach(function(k){var sl=document.querySelector('.slot[data-card="'+k+'"]');if(sl)sl.hidden=!shown(k)});
-  var vis=function(id){return Array.prototype.some.call($(id).children,function(c){return c.classList.contains("slot")&&!c.hidden})};
+  // a column counts as empty when none of its cards shows: hidden under Sections, or by Simple view
+  var vis=function(id){return Array.prototype.some.call($(id).children,function(c){return c.classList.contains("slot")&&!c.hidden&&getComputedStyle(c).display!=="none"})};
   document.body.classList.toggle("nL",!vis("colL"));document.body.classList.toggle("nR",!vis("colR"));
   Array.prototype.forEach.call(document.querySelectorAll("#viewp [data-view]"),function(c){c.checked=shown(c.getAttribute("data-view"))});
   var n=Object.keys(sh).length;$("viewb").classList.toggle("on",n>0)}
-function viewOpen(v){var p=$("viewp");p.hidden=!v;$("viewb").setAttribute("aria-expanded",String(v));if(v){$("opt").hidden=true;$("gear").setAttribute("aria-expanded","false")}}
+function viewOpen(v){var p=$("viewp");p.hidden=!v;$("viewb").setAttribute("aria-expanded",String(v));if(v){optOpen(false)}}
 $("viewb").addEventListener("click",function(e){e.stopPropagation();viewOpen($("viewp").hidden)});
 $("viewx").addEventListener("click",function(){viewOpen(false)});
 // phones: Simple, Sections, Edit and Settings sit behind the ⋯ button; picking one closes the menu
@@ -2247,7 +2260,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
   // a panel opened from the menu hands focus back to a button that is now hidden: give it to ⋯ instead
   setTimeout(function(){var a=document.activeElement;
     if(hmLast&&$("hmb").offsetParent&&(!a||a===document.body||(a.closest&&a.closest("#hmw"))))$("hmb").focus();hmLast=null},0)});
-$("gear").addEventListener("click",function(){if(!$("opt").hidden)viewOpen(false)});
+$("gear").addEventListener("click",function(){if(optIs())viewOpen(false)});
 document.addEventListener("click",function(e){if(!$("viewp").hidden&&!e.target.closest("#viewp")&&!e.target.closest("#viewb"))viewOpen(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("viewp").hidden){viewOpen(false);$("viewb").focus()}});
 $("viewp").addEventListener("change",function(e){var c=e.target.closest("[data-view]");if(!c)return;var k=c.getAttribute("data-view");
@@ -2282,7 +2295,7 @@ function wiFit(){var s=$("wis");if(!s)return;var rows=wiRows(),keep=wiP,ws=docum
     hs.push(Math.ceil(s.getBoundingClientRect().height));Array.prototype.forEach.call(ws,function(w,i){ls[i]=Math.max(ls[i]||0,Math.ceil(w.querySelector(".ws").getBoundingClientRect().height))})});
   wiP=keep;fill();var mx=Math.max.apply(null,hs);s.style.minHeight=mx?mx+"px":"";
   Array.prototype.forEach.call(ws,function(w,i){w.querySelector(".ws").style.minHeight=ls[i]?ls[i]+"px":""})}
-window.addEventListener("resize",function(){clearTimeout(wiFit.t);wiFit.t=setTimeout(wiFit,150)});
+onWidth($("wif"),wiFit);
 document.addEventListener("input",function(e){var r=e.target;if(!r.matches||!r.matches('#wif input[type=range],#wif input.wiv'))return;
   var k=r.getAttribute("data-wik"),rows=wiRows(),row=rows.filter(function(x){return x.k===k})[0];if(!row)return;
   var w=r.closest(".wir"),rg=w.querySelector("input[type=range]"),nv=w.querySelector("input.wiv");
